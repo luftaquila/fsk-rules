@@ -95,7 +95,12 @@
   table(..fields, ..children)
 }
 
-#let fsk-future(it) = fsk-plain(it.body).match(regex("\\[20[0-9][0-9]년 도입\\]")) != none
+#let fsk-chips = json("/.engine/chips.json")
+#let fsk-quote-chip(it) = {
+  let end = fsk-plain(it.body).trim().match(regex("\\[([^\\]\\n]+)\\]$$"))
+  if end != none { fsk-chips.at(end.captures.first(), default: none) }
+}
+#let fsk-tint(colour) = color.mix((rgb(colour), 55%), (white, 45%), space: rgb)
 // A block right under a clause heading takes no space above, staying on the number's line.
 #let fsk-after-clause() = {
   let h = query(heading.where(level: 4, outlined: true).before(here()))
@@ -103,7 +108,6 @@
   let (a, b) = (h.last().location().position(), here().position())
   a.page == b.page and calc.abs((b.y - a.y).pt()) < 1
 }
-#let fsk-rose = (fill: rgb("#fff6f8"), edge: rgb("#f4b4c2"), rule: rgb("#e98ea3"))
 
 // "표 2:" / "그림 6:" labels written in the text.
 #let fsk-caption-label(it) = text(font: fsk-head-font, weight: "bold", it)
@@ -260,10 +264,10 @@
   show table: fsk-table
   // Quote panels: outset vertical padding keeps the first line on the clause number's.
   let panel(it, pad, above, below) = {
-    let future = fsk-future(it)
+    let chip = fsk-quote-chip(it)
     block(width: 100%, above: above, below: below,
-      fill: if future { fsk-rose.fill } else { luma(248) },
-      stroke: (left: 1.2pt + if future { fsk-rose.rule } else { luma(150) }),
+      fill: if chip != none { fsk-tint(chip.background) } else { luma(248) },
+      stroke: (left: 1.2pt + if chip != none { fsk-tint(chip.color) } else { luma(150) }),
       outset: (y: pad), inset: (left: 4mm, right: 3mm), {
         // A quote widens the spacing of the blocks inside it; restore the text's.
         set block(spacing: gap(0.3))
@@ -332,7 +336,6 @@
 }
 
 // Centred on the Hangul around it (0.355em in Pretendard); the outset keeps the line height.
-#let fsk-chips = json("/.engine/chips.json")
 #let fsk-chip(label) = {
   let chip = fsk-chips.at(label, default: none)
   if chip == none { panic("chips.json에 없는 칩: [" + label + "]") }
