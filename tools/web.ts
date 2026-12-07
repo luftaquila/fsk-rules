@@ -1,0 +1,208 @@
+import { execFileSync } from "node:child_process";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { parse } from "yaml";
+import { renderDocument } from "./lib/web-document.ts";
+import { readWebFormat } from "./lib/web-format.ts";
+import { chipFontCss, chipFontFiles, chipThemeCss } from "./lib/document-chips.ts";
+import { popoverCss, popoverScript } from "./lib/popover.ts";
+import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
+import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
+
+const { values, positionals } = parseArgs({
+  options: { base: { type: "string", default: "/" } },
+  allowPositionals: true,
+});
+const base = values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
+const root = join(ROOT, ".build/web");
+const dist = resolve(positionals[0] || join(ROOT, "out/web"));
+
+const read = (name: string) =>
+  existsSync(join(CONFIG, name)) ? readFileSync(join(CONFIG, name), "utf8") : undefined;
+const format = readWebFormat(read("web.yml"));
+const numbering = parse(read("numbering.yml") || "{}");
+const file = { path: SOURCE, source: readFileSync(join(ROOT, SOURCE), "utf8") };
+const front =
+  parse(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(file.source)?.[1] ?? "") ?? {};
+const title = String(front["web-title"] ?? front.title ?? "");
+if (!title) throw new Error(`${SOURCE}의 머리말에 web-title이나 title이 없습니다`);
+const escape = (s: string) =>
+  s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const siteCss = `.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.VPLocalSearchBox .toggle-layout-button{display:none}`;
+
+rmSync(root, { recursive: true, force: true });
+mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
+mkdirSync(join(root, "public/fonts"), { recursive: true });
+mkdirSync(join(root, "public/images"), { recursive: true });
+const hasChips = Object.keys(format.chips).length > 0;
+if (hasChips)
+  for (const name of [...chipFontFiles, "Pretendard-LICENSE.txt"]) {
+    if (!existsSync(join(FONTS, name)))
+      throw new Error(`fonts/${name}이 없습니다`);
+    copyFileSync(join(FONTS, name), join(root, "public/fonts", name));
+  }
+
+const media = new Map<string, string>();
+const images = (dir: string): string[] =>
+  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? images(join(dir, e.name))
+      : /\.(png|jpe?g)$/i.test(e.name)
+        ? [join(dir, e.name)]
+        : [],
+  );
+for (const path of images(IMAGES).sort()) {
+  const url = `/images/${basename(path)}`;
+  const same = [...media].find(([, u]) => u === url);
+  if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
+  media.set(path, url);
+  copyFileSync(join(ROOT, path), join(root, "public", url));
+}
+
+const numberId = (number: string) => {
+  const words = number.split(/\s+/).map((w) => format.slugs[w] ?? w);
+  if (/[^\x00-\x7f]/.test(words.join("")))
+    throw new Error(
+      `"${number}"을 주소로 쓸 수 없습니다: config/web.yml의 slugs에 영문 이름을 정하세요`,
+    );
+  return words
+    .join("-")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+};
+const doc = renderDocument(file.source, {
+  path: file.path,
+  numberId,
+  numbering,
+  format,
+  splitLevel: splitLevel(file.source),
+  resource: (path, image, anchor) =>
+    image
+      ? media.get(path) || ""
+      : path === file.path
+        ? anchor || base
+        : "",
+});
+for (const w of doc.warnings) console.warn(`WARNING: ${w}`);
+const slugs = new Map<(typeof doc.pages)[number], string>();
+for (const page of doc.pages) {
+  if (["index", "404"].includes(page.id))
+    throw new Error(`페이지 주소로 쓸 수 없는 제목 id: ${page.id}`);
+  slugs.set(page, page.id);
+}
+const links = new Map<string, string>();
+for (const page of doc.pages)
+  for (const m of page.html.matchAll(/\bid="([^"]+)"/g))
+    links.set(file.path + "#" + m[1], `${base}${slugs.get(page)}.html#${m[1]}`);
+const html = (value: string, path: string) =>
+  value
+    .replace(/href="#([^"]+)"/g, (all, id) =>
+      links.has(path + "#" + id)
+        ? `href="${escape(links.get(path + "#" + id)!)}"`
+        : all,
+    )
+    .replace(
+      /<h([1-6])\b([^>]*\bid="([^"]+)"[^>]*)>([\s\S]*?)<\/h\1>/g,
+      (_, level, attrs, id, title) =>
+        `<h${level}${attrs} tabindex="-1">${title}<a class="header-anchor" href="#${id}" aria-label="Permalink to this heading">​</a></h${level}>`,
+    );
+const writePage = (path: string, title: string, value: string) => {
+  const destination = join(root, path);
+  mkdirSync(dirname(destination), { recursive: true });
+  writeFileSync(
+    destination,
+    `---\ntitle: ${JSON.stringify(title)}\n---\n\n<div v-pre class="document-content">\n\n${html(value, file.path)}\n\n</div>\n`,
+  );
+};
+writePage(
+  "index.md",
+  title,
+  `<h1 id="document-title">${escape(title)}</h1>` +
+    (doc.pages.length ? doc.introduction : doc.html),
+);
+for (const page of doc.pages)
+  writePage(`${slugs.get(page)}.md`, page.title, page.html);
+const sidebar: SidebarItem[] = sidebarItems(
+  doc.pages,
+  (page) => `/${slugs.get(page)}`,
+);
+
+writeFileSync(
+  join(root, ".vitepress/theme/style.css"),
+  siteCss +
+    (hasChips ? chipFontCss(base + "fonts/") + chipThemeCss : "") +
+    popoverCss(base),
+);
+writeFileSync(
+  join(root, ".vitepress/theme/index.js"),
+  `import DefaultTheme from 'vitepress/theme';
+import './style.css';
+${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${popoverScript}
+export default {extends:DefaultTheme,enhanceApp(){
+  if(typeof window === 'undefined')return;
+  // detailedView only sets the first default; a reader's earlier choice is stored, so restore it.
+  try{localStorage.setItem('vitepress:local-search-detailed-list','true')}catch{}
+  referencePopovers(import.meta.env.BASE_URL);
+}};
+`,
+);
+const configuration = {
+  vite: { build: { assetsInlineLimit: 0 } },
+  title,
+  description: "",
+  base,
+  lang: "ko-KR",
+  cleanUrls: false,
+  ignoreDeadLinks: true,
+  themeConfig: {
+    nav: [],
+    sidebar,
+    search: {
+      provider: "local",
+      options: {
+        detailedView: true,
+        translations: {
+          button: { buttonText: "검색", buttonAriaLabel: "문서 검색" },
+          modal: {
+            noResultsText: "검색 결과가 없습니다",
+            resetButtonTitle: "검색어 지우기",
+            footer: {
+              selectText: "선택",
+              navigateText: "이동",
+              closeText: "닫기",
+            },
+          },
+        },
+      },
+    },
+    outline: { level: [1, 3], label: "이 페이지의 목차" },
+    docFooter: { prev: "이전", next: "다음" },
+    returnToTopLabel: "맨 위로",
+    sidebarMenuLabel: "목차",
+  },
+};
+writeFileSync(
+  join(root, ".vitepress/config.mjs"),
+  `export default ${JSON.stringify({ ...configuration, outDir: dist })};\n`,
+);
+rmSync(dist, { recursive: true, force: true });
+execFileSync(
+  process.execPath,
+  [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "build", root],
+  { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] },
+);
+console.log(`${dist} (base ${base})`);

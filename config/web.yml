@@ -1,0 +1,65 @@
+# slugs: 번호 속 영문이 아닌 말의 주소용 이름(부록 1 → appendix-1.html).
+# chips: 칩의 웹 모양. 이름이 같은 칩, match가 있으면 그 정규식에 맞는 칩.
+slugs:
+  부록: appendix
+chips:
+  EF:
+    color: "#3b82f6"
+    background: "#e7f0fe"
+    border: "#3b82f6"
+    dark:
+      color: "#93c5fd"
+      background: "#1f2739"
+      border: "#93c5fd"
+    textOffsetY: 0.9
+    textOffsetX: -0.32813
+  CF:
+    color: "#d97706"
+    background: "#fef3e2"
+    border: "#d97706"
+    dark:
+      color: "#fdba74"
+      background: "#352b1d"
+      border: "#fdba74"
+    textOffsetY: 0.9
+    textOffsetX: -0.1875
+  HY:
+    color: "#7c3aed"
+    background: "#f1ebfe"
+    border: "#7c3aed"
+    dark:
+      color: "#c4b5fd"
+      background: "#282239"
+      border: "#c4b5fd"
+    textOffsetY: 0.9
+    textOffsetX: -0.33398
+  모노코크:
+    color: "#0d9488"
+    background: "#e3f6f4"
+    border: "#0d9488"
+    dark:
+      color: "#5eead4"
+      background: "#1a2e2f"
+      border: "#5eead4"
+    textOffsetY: 1.15
+    textOffsetX: 0.01172
+  도입 연도:
+    match: "20[0-9][0-9]년 도입"
+    color: "#e11d48"
+    background: "#fdecef"
+    border: "#e11d48"
+    dark:
+      color: "#fda4af"
+      background: "#3a1f27"
+      border: "#fda4af"
+    textOffsetY: 1.02
+    textOffsetX: 0.164
+chipStyle:
+  fontWeight: 500
+  lineHeight: 1.2
+  paddingX: 8
+  paddingY: 3
+  radius: 6
+  borderWidth: 0
+  offsetY: 0
+  centerY: 0.367

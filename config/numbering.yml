@@ -1,0 +1,154 @@
+pdf:
+  mode: automatic
+lists:
+  levels:
+    - reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: "{n}."
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: "{n}."
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: "{n}."
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: "{n}."
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+  enabled: false
+bullets:
+  enabled: false
+  symbols:
+    - •
+    - ◦
+    - ▪
+figures:
+  label:
+    reset: parent
+    style: decimal
+    title: "{label} {title}"
+    format: 그림 {n}
+    symbols: []
+    reference: "{label}"
+    referenceStyle: decimal
+  caption: "{label}: {caption}"
+  enabled: true
+version: 2
+counters: []
+headings:
+  rules:
+    - match: A
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: A
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: T
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: T
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: CF
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: CF
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: EF
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: EF
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: S
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: S
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: D
+      reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: D
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - match: 부록
+      reset: parent
+      style: decimal
+      title: "{label}"
+      format: 부록
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+  levels:
+    - reset: parent
+      style: decimal
+      title: "{label} {title}"
+      format: "{1}"
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{h1} {label} {title}"
+      format: "{2}"
+      symbols: []
+      reference: "{h1} {label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{h1} {label} {title}"
+      format: "{2}.{3}"
+      symbols: []
+      reference: "{h1} {label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{h1} {label}"
+      format: "{2}.{3}.{4}"
+      symbols: []
+      reference: "{h1} {label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{h1} {label} {title}"
+      format: "{2}.{3}.{4}.{5}"
+      symbols: []
+      reference: "{h1} {label}"
+      referenceStyle: decimal
+    - reset: parent
+      style: decimal
+      title: "{h1} {label} {title}"
+      format: "{2}.{3}.{4}.{5}.{6}"
+      symbols: []
+      reference: "{h1} {label}"
+      referenceStyle: decimal
+  enabled: true
