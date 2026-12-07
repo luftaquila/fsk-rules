@@ -1,0 +1,32 @@
+# chips: 같은 이름의 칩 색, 없으면 default. dark는 웹의 어두운 화면용.
+default:
+  color: "#e11d48"
+  background: "#fdecef"
+  dark:
+    color: "#fda4af"
+    background: "#3a1f27"
+chips:
+  EF:
+    color: "#3b82f6"
+    background: "#e7f0fe"
+    dark:
+      color: "#93c5fd"
+      background: "#1f2739"
+  CF:
+    color: "#d97706"
+    background: "#fef3e2"
+    dark:
+      color: "#fdba74"
+      background: "#352b1d"
+  HY:
+    color: "#7c3aed"
+    background: "#f1ebfe"
+    dark:
+      color: "#c4b5fd"
+      background: "#282239"
+  모노코크:
+    color: "#0d9488"
+    background: "#e3f6f4"
+    dark:
+      color: "#5eead4"
+      background: "#1a2e2f"

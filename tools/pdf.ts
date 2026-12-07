@@ -10,6 +10,7 @@ import {
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { parse, stringify } from "yaml";
+import { chipInk, chipLabels, chipOf, readChips } from "./lib/chips.ts";
 import { numberDocument } from "./lib/document-numbering.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
 import { PANDOC, TYPST } from "./fetch.ts";
@@ -92,6 +93,19 @@ const front = FRONT.exec(source);
 writeFileSync(
   join(ENGINE, "document-numbering.json"),
   JSON.stringify(numberDocument(source, parse(readFileSync(join(CONFIG, "numbering.yml"), "utf8")))),
+);
+const chips = readChips();
+const ink = chipInk();
+writeFileSync(
+  join(ENGINE, "chips.json"),
+  JSON.stringify(
+    Object.fromEntries(
+      [...chipLabels(source)].map((label) => {
+        const { color, background } = chipOf(chips, label);
+        return [label, { color, background, shift: ink.inkShift(label), rise: ink.inkMiddle(label) - ink.capHeight / 2 }];
+      }),
+    ),
+  ),
 );
 const template = join(ENGINE, "template");
 mkdirSync(template);

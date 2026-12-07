@@ -1,11 +1,7 @@
 import MarkdownIt from "markdown-it";
 import katex from "katex";
-import { chipFinder, readWebFormat, type WebFormat } from "./web-format.ts";
-import {
-  chipColors,
-  chipLabelStyle,
-  chipStyle,
-} from "./document-chips.ts";
+import { chipInk, chipOf, readChips } from "./chips.ts";
+import { chipColors, chipRenderer } from "./document-chips.ts";
 import type Token from "markdown-it/lib/token.mjs";
 import {
   documentBody,
@@ -22,7 +18,6 @@ export interface WebDocumentOptions {
   resource: (path: string, image: boolean, hash: string) => string;
   path: string;
   numbering?: Numbering;
-  format?: WebFormat;
   /** Pandoc's `split-level`: headings at it become pages, higher ones group them. */
   splitLevel?: number;
   /** The id of a numbered heading, from its number ("T 3.2.1" → "t-3-2-1"); else its label. */
@@ -39,8 +34,8 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
   );
   const headings: DocumentHeading[] = [];
   const warnings = new Set<string>();
-  const format = options.format ?? readWebFormat();
-  const chipOf = chipFinder(format);
+  const chips = readChips();
+  const chip = chipRenderer(chips, chipInk());
   const used = new Set<string>();
   const ids = new Map<string, string>();
   const target = (label: string) => ids.get(label) ?? label;
@@ -52,8 +47,8 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
   const reference = (id: string) => references[id] || id;
   // After the link rule, so links, images, escapes and code keep their meaning.
   md.inline.ruler.after("link", "document_chip", (state, silent) => {
-    const match = /^\[([^\]\n]{1,40})\]/.exec(state.src.slice(state.pos));
-    if (!match || !chipOf(match[1])) return false;
+    const match = /^\[([^\]\n]+)\]/.exec(state.src.slice(state.pos));
+    if (!match) return false;
     if (!silent) {
       const token = state.push("document_chip", "span", 0);
       token.content = match[1];
@@ -61,12 +56,7 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
     state.pos += match[0].length;
     return true;
   });
-  md.renderer.rules.document_chip = (tokens, i) => {
-    const label = tokens[i].content;
-    const chip = chipOf(label)!;
-    const style = format.chipStyle;
-    return `<span data-document-chip="${escape(label)}" style="${escape(chipStyle(chip, style))}"><span style="${escape(chipLabelStyle(chip, style))}">${escape(label)}</span></span>`;
-  };
+  md.renderer.rules.document_chip = (tokens, i) => chip(tokens[i].content, escape);
   md.core.ruler.push("document_chip_quote", (state) => {
     const open: number[] = [];
     state.tokens.forEach((token, i) => {
@@ -86,7 +76,7 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
       state.tokens[start].attrSet("data-chip-quote", last.content);
       state.tokens[start].attrSet(
         "style",
-        chipColors(chipOf(last.content)!),
+        chipColors(chipOf(chips, last.content)),
       );
     });
   });

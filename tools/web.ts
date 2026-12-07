@@ -13,7 +13,8 @@ import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { renderDocument } from "./lib/web-document.ts";
 import { readWebFormat } from "./lib/web-format.ts";
-import { chipFontCss, chipFontFiles, chipThemeCss } from "./lib/document-chips.ts";
+import { CHIP_FONT } from "./lib/chips.ts";
+import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
 import { popoverCss, popoverScript } from "./lib/popover.ts";
 import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
@@ -48,13 +49,10 @@ rmSync(root, { recursive: true, force: true });
 mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
 mkdirSync(join(root, "public/fonts"), { recursive: true });
 mkdirSync(join(root, "public/images"), { recursive: true });
-const hasChips = Object.keys(format.chips).length > 0;
-if (hasChips)
-  for (const name of [...chipFontFiles, "Pretendard-LICENSE.txt"]) {
-    if (!existsSync(join(FONTS, name)))
-      throw new Error(`fonts/${name}이 없습니다`);
-    copyFileSync(join(FONTS, name), join(root, "public/fonts", name));
-  }
+for (const name of [CHIP_FONT, "Pretendard-LICENSE.txt"]) {
+  if (!existsSync(join(FONTS, name))) throw new Error(`fonts/${name}이 없습니다`);
+  copyFileSync(join(FONTS, name), join(root, "public/fonts", name));
+}
 
 const media = new Map<string, string>();
 const images = (dir: string): string[] =>
@@ -89,7 +87,6 @@ const doc = renderDocument(file.source, {
   path: file.path,
   numberId,
   numbering,
-  format,
   splitLevel: splitLevel(file.source),
   resource: (path, image, anchor) =>
     image
@@ -145,7 +142,8 @@ const sidebar: SidebarItem[] = sidebarItems(
 writeFileSync(
   join(root, ".vitepress/theme/style.css"),
   siteCss +
-    (hasChips ? chipFontCss(base + "fonts/") + chipThemeCss : "") +
+    chipFontCss(base + "fonts/") +
+    chipThemeCss +
     popoverCss(base),
 );
 writeFileSync(

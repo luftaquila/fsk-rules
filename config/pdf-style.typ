@@ -109,7 +109,7 @@
 #let fsk-caption-label(it) = text(font: fsk-head-font, weight: "bold", it)
 
 // The table of contents leaves chips out, with the space beside them.
-#let fsk-toc-labels = regex("\\[(?:EF|CF|EV|CV|HY|모노코크|20[0-9][0-9]년 도입)\\] ?| \\[(?:EF|CF|EV|CV|HY|모노코크|20[0-9][0-9]년 도입)\\]")
+#let fsk-toc-labels = regex("\\[[^\\]\\n]+\\] ?| \\[[^\\]\\n]+\\]")
 
 // The contents title: a level-1 bookmark only, unoutlined and before the numbering.
 #let fsk-toc-heading(name, look) = {
@@ -332,15 +332,16 @@
 }
 
 // Centred on the Hangul around it (0.355em in Pretendard); the outset keeps the line height.
-// `dy` lowers a label whose ink is off its cap band.
-#let fsk-chip(label, background, ink, dy: 0em) = box(
-  fill: rgb(background), radius: 0.3em, baseline: -0.0793em,
-  inset: (x: 0.36em), outset: (y: 0.27em),
-  move(dy: dy, text(font: "Pretendard", size: 0.78em, weight: 500, fill: rgb(ink), tracking: 0em,
-    top-edge: "cap-height", bottom-edge: "baseline", label)))
+#let fsk-chips = json("/.engine/chips.json")
+#let fsk-chip(label) = {
+  let chip = fsk-chips.at(label, default: none)
+  if chip == none { panic("chips.json에 없는 칩: [" + label + "]") }
+  let size = 0.78em
+  box(fill: rgb(chip.background), radius: 0.3em, baseline: -0.0793em,
+    inset: (x: 0.36em), outset: (y: 0.27em),
+    move(dx: chip.shift * size, dy: chip.rise * size,
+      text(font: "Pretendard", size: size, weight: 500, fill: rgb(chip.color), tracking: 0em,
+        number-width: "proportional", top-edge: "cap-height", bottom-edge: "baseline", label)))
+}
 
-#show regex("\\[EF\\]"): it => fsk-chip("EF", "#e7f0fe", "#3b82f6")
-#show regex("\\[CF\\]"): it => fsk-chip("CF", "#fef3e2", "#d97706")
-#show regex("\\[HY\\]"): it => fsk-chip("HY", "#f1ebfe", "#7c3aed")
-#show regex("\\[모노코크\\]"): it => fsk-chip("모노코크", "#e3f6f4", "#0d9488", dy: 0.016em)
-#show regex("\\[20[0-9][0-9]년 도입\\]"): it => fsk-chip(it.text.slice(1, -1), "#fdecef", "#e11d48", dy: 0.0049em)
+#show regex("\\[[^\\]\\n]+\\]"): it => fsk-chip(it.text.slice(1, -1))
