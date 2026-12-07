@@ -33,8 +33,8 @@ const numbering = parse(read("numbering.yml") || "{}");
 const file = { path: SOURCE, source: readFileSync(join(ROOT, SOURCE), "utf8") };
 const front =
   parse(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(file.source)?.[1] ?? "") ?? {};
-const title = String(front["web-title"] ?? front.title ?? "");
-if (!title) throw new Error(`${SOURCE}의 머리말에 web-title이나 title이 없습니다`);
+const title = String(front.title ?? "");
+if (!title) throw new Error(`${SOURCE}의 머리말에 title이 없습니다`);
 const escape = (s: string) =>
   s
     .replaceAll("&", "&amp;")
@@ -169,6 +169,7 @@ const configuration = {
   cleanUrls: false,
   ignoreDeadLinks: true,
   themeConfig: {
+    siteTitle: format.shortTitle && escape(format.shortTitle),
     nav: [],
     sidebar,
     search: {

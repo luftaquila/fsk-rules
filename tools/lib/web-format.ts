@@ -15,6 +15,7 @@ const pattern = z.string().refine((s) => {
 }, "Use a regular expression");
 export const webFormatSchema = z
   .object({
+    shortTitle: z.string().min(1).max(40).optional(),
     slugs: z
       .record(z.string().min(1), z.string().regex(/^[A-Za-z0-9-]+$/))
       .default({}),

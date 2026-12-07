@@ -41,7 +41,7 @@ function run(command: string, args: string[], cwd: string) {
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
 const PDF_SETTINGS = ["title", "subtitle", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
-const WEB_SETTINGS = ["split-level", "web-title"];
+const WEB_SETTINGS = ["split-level"];
 
 function formatDate(day: Date, style: string) {
   const y = day.getUTCFullYear(), m = day.getUTCMonth() + 1, d = day.getUTCDate();
