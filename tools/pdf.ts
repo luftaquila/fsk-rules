@@ -40,7 +40,7 @@ function run(command: string, args: string[], cwd: string) {
 }
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
-const PDF_SETTINGS = ["title", "subtitle", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
+const PDF_SETTINGS = ["title", "year", "subtitle", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
 const WEB_SETTINGS = ["split-level"];
 
 function formatDate(day: Date, style: string) {
@@ -58,7 +58,8 @@ function metadata(front: Record<string, any>) {
   for (const k of Object.keys(front).filter((k) => ![...PDF_SETTINGS, ...WEB_SETTINGS].includes(k)).sort())
     console.warn(`WARNING: Setting ${k} is not used`);
   const data: Record<string, any> = {};
-  for (const k of PDF_SETTINGS) if (k in front && k !== "date-format") data[k] = front[k];
+  for (const k of PDF_SETTINGS) if (k in front && k !== "date-format" && k !== "year") data[k] = front[k];
+  if (data.title != null && front.year != null) data.title = `${data.title} ${front.year}`;
   let date: unknown = data.date;
   if (typeof date === "string" && ["today", "now", "last-modified"].includes(date.trim()))
     date = new Date(new Date().toISOString().slice(0, 10));

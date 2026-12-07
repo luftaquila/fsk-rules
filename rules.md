@@ -1,5 +1,6 @@
 ---
-title: Formula Student Korea 차량기술규정 2027
+title: Formula Student Korea 차량기술규정
+year: 2027
 subtitle: 한국자동차공학회
 lang: ko
 toc: true

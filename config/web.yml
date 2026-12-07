@@ -1,4 +1,4 @@
-# shortTitle: 위쪽 막대의 짧은 이름.
+# shortTitle: 위쪽 막대의 짧은 이름. 뒤에 year가 붙는다.
 # slugs: 번호 속 영문이 아닌 말의 주소용 이름(부록 1 → appendix-1.html).
 # chips: 칩의 웹 모양. 이름이 같은 칩, match가 있으면 그 정규식에 맞는 칩.
 shortTitle: FSK 차량기술규정
