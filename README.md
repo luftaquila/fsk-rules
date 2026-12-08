@@ -3,7 +3,7 @@
 ## Build
 
 Prerequisites
-- Node.js 24
+- Node.js 26
 - `unzip`
 - `tar` (and `xz` on Linux)
 
