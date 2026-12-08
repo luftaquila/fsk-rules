@@ -37,6 +37,7 @@ export const numberingSchema = z
       .object({ mode: z.enum(["automatic", "template"]).default("automatic") })
       .default(() => ({ mode: "automatic" as const })),
     figures: captionSchema.default(() => captionSchema.parse({})),
+    tables: captionSchema.default(() => captionSchema.parse({})),
     bullets: z
       .object({
         enabled: z.boolean().default(false),

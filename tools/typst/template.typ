@@ -10,8 +10,7 @@ $typst-template.typ()$
 
 #show figure.where(kind: image): set figure(supplement: [그림])
 #show figure.where(kind: table): set figure(supplement: [표])
-#show figure.where(kind: image): set figure.caption(position: bottom)
-#show figure.where(kind: table): set figure.caption(position: top)
+#show figure: set figure.caption(position: bottom)
 
 $typst-show.typ()$
 

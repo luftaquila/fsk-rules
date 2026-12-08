@@ -89,7 +89,7 @@
   let symbols = settings.at("bullets", default: (:)).at("symbols", default: ("•",))
   symbols.at(calc.min(depth - 1, symbols.len() - 1))
 }
-#let caption-spec(kind) = if kind == image { settings.at("figures", default: (:)) } else { (:) }
+#let caption-spec(kind) = if kind == image { settings.at("figures", default: (:)) } else if kind == table { settings.at("tables", default: (:)) } else { (:) }
 #let trim-content(body) = {
   let sequence = [#h(0pt)#h(0pt)].func()
   if body.func() != sequence { return body }
@@ -144,7 +144,7 @@
   set list(marker: depth => bullet-label(depth + 1)) if enabled("bullets")
   show figure.caption: it => if caption-spec(it.kind).at("enabled", default: false) { figure-caption(it) } else { it }
   show ref: it => {
-    let text = if enabled("headings") or enabled("lists") or enabled("figures") { reference(it) }
+    let text = if enabled("headings") or enabled("lists") or enabled("figures") or enabled("tables") { reference(it) }
     if text == none { it } else { link(it.target, text) }
   }
   body

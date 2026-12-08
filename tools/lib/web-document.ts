@@ -124,6 +124,12 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
       ? `<figure${id ? ` id="${escape(id)}"` : ""}>${img}<figcaption>${escape(token.meta.caption)}</figcaption></figure>`
       : img;
   };
+  // The caption paragraph is hidden by numberTokens and shown here instead.
+  md.renderer.rules.table_open = (tokens, i, _o, _e, renderer) => {
+    const table = tokens[i].meta?.table;
+    if (!table) return renderer.renderToken(tokens, i, _o);
+    return `<table${table.id ? ` id="${escape(table.id)}"` : ""}><caption>${escape(table.caption)}</caption>\n`;
+  };
   md.renderer.rules.link_open = (tokens, i, _o, _e, renderer) => {
     tokens[i].attrSet("href", resolve(tokens[i].attrGet("href") || ""));
     tokens[i].attrSet("rel", "noopener noreferrer");

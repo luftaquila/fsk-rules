@@ -10,6 +10,38 @@ import {
   type Numbering,
 } from "./numbering.ts";
 
+type Caption = {
+  id?: string;
+  label: string;
+  caption: string;
+  reference: string;
+};
+// A "Table:", "table:" or ":" paragraph next to a table, with an optional {#tbl-…}.
+const tableCaption =
+  /^(?:[Tt]able)?:[ \t]+([\s\S]*?)[ \t]*(?:\{([^{}\n]*)\})?[ \t]*$/;
+
+function captioned(
+  spec: Numbering["figures"],
+  number: number,
+  text: string,
+  id?: string,
+): Caption {
+  const label = spec.enabled ? formatNumber([number], [spec.label]) : "";
+  const values = { label, caption: text };
+  const caption = spec.enabled ? fillPattern(spec.caption, values) : text;
+  const reference = spec.enabled
+    ? fillPattern(
+        formatNumber([number], [spec.label], {
+          ...spec.label,
+          style: spec.label.referenceStyle,
+          format: spec.label.reference,
+        }),
+        values,
+      )
+    : text;
+  return { id, label, caption, reference };
+}
+
 export const documentBody = (source: string) =>
   source.replace(/^---\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)\s*(?:\r?\n|$)/, "");
 
@@ -19,12 +51,23 @@ export function numberTokens(tokens: Token[], value?: Numbering) {
   const nextHeading = headingCounter(settings);
   const headings: ReturnType<typeof nextHeading>[] = [];
   const references: Record<string, string> = Object.create(null);
-  const figures: {
-    id?: string;
-    label: string;
-    caption: string;
-    reference: string;
-  }[] = [];
+  const figures: Caption[] = [];
+  const tables: Caption[] = [];
+  const captions = new Set<Token>();
+  // The caption paragraph at k, when it is a sibling of the table at `level`.
+  const captionAt = (k: number, level: number) => {
+    const inline = tokens[k + 1];
+    if (
+      tokens[k]?.type !== "paragraph_open" ||
+      tokens[k].level !== level ||
+      inline?.type !== "inline" ||
+      tokens[k + 2]?.type !== "paragraph_close" ||
+      captions.has(inline)
+    )
+      return null;
+    const match = tableCaption.exec(inline.content);
+    return match ? { k, inline, match } : null;
+  };
   const lists: { ordered: boolean; next: number }[] = [];
   let headingLabels = Array(6).fill("") as string[];
   for (let i = 0; i < tokens.length; i++) {
@@ -40,6 +83,29 @@ export function numberTokens(tokens: Token[], value?: Numbering) {
       headingLabels = info.labels;
       token.meta = { ...token.meta, numbering: info };
       if (id) references[id] = info.reference;
+    }
+    if (token.type === "table_open") {
+      let close = i + 1;
+      while (close < tokens.length && tokens[close].type !== "table_close")
+        close++;
+      const found =
+        captionAt(close + 1, token.level) ?? captionAt(i - 3, token.level);
+      if (found) {
+        captions.add(found.inline);
+        const id = /#([\w:.-]+)/.exec(found.match[2] || "")?.[1];
+        const entry = captioned(
+          settings.tables,
+          tables.length + 1,
+          found.match[1].trim(),
+          id,
+        );
+        tables.push(entry);
+        token.meta = { ...token.meta, table: entry };
+        if (id) references[id] = entry.reference;
+        // The caption shows with the table, not as a paragraph of its own.
+        tokens[found.k].hidden = tokens[found.k + 2].hidden = true;
+        found.inline.children = [];
+      }
     }
     if (token.type === "ordered_list_open" || token.type === "bullet_list_open")
       lists.push({
@@ -101,27 +167,20 @@ export function numberTokens(tokens: Token[], value?: Numbering) {
           )
         )
           continue;
-        const number = figures.length + 1;
-        const spec = settings.figures;
-        const label = spec.enabled ? formatNumber([number], [spec.label]) : "";
-        const values = { label, caption: image.content };
-        const caption = spec.enabled
-          ? fillPattern(spec.caption, values)
-          : image.content;
-        const reference = spec.enabled
-          ? fillPattern(
-              formatNumber([number], [spec.label], {
-                ...spec.label,
-                style: spec.label.referenceStyle,
-                format: spec.label.reference,
-              }),
-              values,
-            )
-          : image.content;
-        const id = image.attrGet("id") || undefined;
-        figures.push({ id, label, caption, reference });
-        image.meta = { ...image.meta, figure: true, caption, label };
-        if (id) references[id] = reference;
+        const entry = captioned(
+          settings.figures,
+          figures.length + 1,
+          image.content,
+          image.attrGet("id") || undefined,
+        );
+        figures.push(entry);
+        image.meta = {
+          ...image.meta,
+          figure: true,
+          caption: entry.caption,
+          label: entry.label,
+        };
+        if (entry.id) references[entry.id] = entry.reference;
         if (tokens[i - 1]?.type === "paragraph_open")
           tokens[i - 1].hidden = true;
         if (tokens[i + 1]?.type === "paragraph_close")
@@ -134,7 +193,7 @@ export function numberTokens(tokens: Token[], value?: Numbering) {
     )
       lists.pop();
   }
-  return { settings, headings, figures, references };
+  return { settings, headings, figures, tables, references };
 }
 
 export function numberDocument(source: string, settings?: Numbering) {

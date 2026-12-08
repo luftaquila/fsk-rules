@@ -48,6 +48,17 @@ figures:
     referenceStyle: decimal
   caption: "{label}: {caption}"
   enabled: true
+tables:
+  label:
+    reset: parent
+    style: decimal
+    title: "{label} {title}"
+    format: 표 {n}
+    symbols: []
+    reference: "{label}"
+    referenceStyle: decimal
+  caption: "{label}: {caption}"
+  enabled: true
 version: 2
 counters: []
 headings:
