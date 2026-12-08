@@ -43,7 +43,8 @@ const escape = (s: string) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const siteCss = `.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.VPLocalSearchBox .toggle-layout-button{display:none}`;
+// KaTeX sets equation Hangul in a serif at 1.21em; .hangul_fallback restores the text face.
+const siteCss =`.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.document-content .katex .hangul_fallback{font-family:var(--vp-font-family-base);font-size:calc(1em / 1.21)}.VPLocalSearchBox .toggle-layout-button{display:none}`;
 
 rmSync(root, { recursive: true, force: true });
 mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
