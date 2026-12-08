@@ -4,6 +4,7 @@
 
 - Node.js 26
 - Git
+- xz (Linux only)
 
 ```powershell
 # Windows
