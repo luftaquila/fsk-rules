@@ -40,6 +40,17 @@ const pandoc: Record<string, [string, string, string]> = {
     "e0f8af62d0f267d22baa5bcefe6d5dda3a097ccc60de794b759fe03159923244",
     "pandoc-3.10/bin/pandoc",
   ],
+  // Pandoc has no Arm build for Windows; Windows 11 on Arm runs the x64 one.
+  "win32-arm64": [
+    "pandoc-3.10-windows-x86_64.zip",
+    "bb808d00fd58762299d64582a9b4c3e4b106cd929e62c5f19bcdcb496f1e54ae",
+    "pandoc-3.10/pandoc.exe",
+  ],
+  "win32-x64": [
+    "pandoc-3.10-windows-x86_64.zip",
+    "bb808d00fd58762299d64582a9b4c3e4b106cd929e62c5f19bcdcb496f1e54ae",
+    "pandoc-3.10/pandoc.exe",
+  ],
 };
 const typst: Record<string, [string, string, string]> = {
   "darwin-arm64": [
@@ -62,7 +73,19 @@ const typst: Record<string, [string, string, string]> = {
     "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c",
     "typst-x86_64-unknown-linux-musl/typst",
   ],
+  "win32-arm64": [
+    "typst-aarch64-pc-windows-msvc.zip",
+    "4ab28e1b71ec3184d38d580ab797f499b6770d952b6b19167be5cea5c2662e14",
+    "typst-aarch64-pc-windows-msvc/typst.exe",
+  ],
+  "win32-x64": [
+    "typst-x86_64-pc-windows-msvc.zip",
+    "19ce3551153c2fe7ee9fa2f95208310c8f4d3209fedb699e0333faf8913f6736",
+    "typst-x86_64-pc-windows-msvc/typst.exe",
+  ],
 };
+const exe = (tool: string) =>
+  join(bin, process.platform === "win32" ? `${tool}.exe` : tool);
 const sha256 = (bytes: Uint8Array) =>
   createHash("sha256").update(bytes).digest("hex");
 
@@ -80,20 +103,23 @@ async function download(url: string, hash: string) {
   return file;
 }
 
+/** macOS and Windows tar read .zip; on Windows, System32's, since Git's GNU tar cannot. */
 function extract(archive: string, member: string, dest: string) {
   const work = join(cache, "extract");
   rmSync(work, { recursive: true, force: true });
   mkdirSync(work, { recursive: true });
-  if (archive.endsWith(".zip"))
-    execFileSync("unzip", ["-q", "-o", archive, member, "-d", work]);
-  else execFileSync("tar", ["-xf", archive, "-C", work, member]);
+  const tar =
+    process.platform === "win32"
+      ? join(process.env.SystemRoot ?? "C:\\Windows", "System32", "tar.exe")
+      : "tar";
+  execFileSync(tar, ["-xf", archive, "-C", work, member]);
   copyFileSync(join(work, member), dest);
   rmSync(work, { recursive: true, force: true });
 }
 
 const version = (tool: string) => {
   try {
-    return execFileSync(join(bin, tool), ["--version"], { encoding: "utf8" });
+    return execFileSync(exe(tool), ["--version"], { encoding: "utf8" }).replace(/\r\n/g, "\n");
   } catch {
     return "";
   }
@@ -109,12 +135,12 @@ export async function fetchTools() {
     if (!asset) throw new Error(`${tool}: ${platform}용 릴리스가 없습니다`);
     const [name, hash, member] = asset;
     mkdirSync(bin, { recursive: true });
-    extract(await download(release + name, hash), member, join(bin, tool));
-    chmodSync(join(bin, tool), 0o755);
+    extract(await download(release + name, hash), member, exe(tool));
+    chmodSync(exe(tool), 0o755);
     if (!version(tool).startsWith(expected))
       throw new Error(`${tool}: 설치한 파일의 버전이 ${expected.trim()}이 아닙니다`);
   }
-  return { pandoc: join(bin, "pandoc"), typst: join(bin, "typst") };
+  return { pandoc: exe("pandoc"), typst: exe("typst") };
 }
 
 if (import.meta.main) {

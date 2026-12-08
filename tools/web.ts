@@ -53,13 +53,14 @@ mkdirSync(join(root, "public/images"), { recursive: true });
 mkdirSync(join(root, ".vitepress/theme/fonts"), { recursive: true });
 copyFileSync(join(FONTS, "Pretendard-LICENSE.txt"), join(root, "public/fonts/Pretendard-LICENSE.txt"));
 
+// Keyed with "/" on Windows too, as the rules write image paths.
 const media = new Map<string, string>();
 const images = (dir: string): string[] =>
   readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
     e.isDirectory()
-      ? images(join(dir, e.name))
+      ? images(`${dir}/${e.name}`)
       : /\.(png|jpe?g)$/i.test(e.name)
-        ? [join(dir, e.name)]
+        ? [`${dir}/${e.name}`]
         : [],
   );
 for (const path of images(IMAGES).sort()) {

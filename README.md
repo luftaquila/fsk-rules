@@ -1,19 +1,29 @@
 # Formula Student Korea 차량기술규정
 
+## Prerequisites
+
+- Node.js 26
+- Git
+
+```powershell
+# Windows
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id Git.Git
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
 ## Build
 
-Prerequisites
-- Node.js 26
-- `unzip`
-- `tar` (and `xz` on Linux)
+```sh
+git clone https://github.com/luftaquila/fsk-rules.git
+cd fsk-rules
+npm ci
+npm run build
+```
 
 ```sh
-npm ci          # first, and after package-lock.json changes
-npm run build   # PDF and web document
 npm run pdf     # out/rules.pdf
 npm run web     # out/web
 npm run serve   # web document at http://localhost:8000
 npm run clean   # remove .build and out
 ```
-
-Pandoc and Typst are downloaded on the first build.
