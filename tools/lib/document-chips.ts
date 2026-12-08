@@ -1,4 +1,4 @@
-import { CHIP_FONT, chipOf, type Chip, type Chips } from "./chips.ts";
+import { chipOf, type Chip, type Chips } from "./chips.ts";
 import type { FontInk } from "./font-ink.ts";
 
 export function chipColors(chip: Chip) {
@@ -6,9 +6,9 @@ export function chipColors(chip: Chip) {
   return `--chip-light-ink:${chip.color};--chip-light-fill:${chip.background};--chip-dark-ink:${dark.color};--chip-dark-fill:${dark.background}`;
 }
 
-// MIDDLE: the middle of Hangul in Apple SD Gothic Neo, the site's Korean face (em).
+// MIDDLE: the middle of Pretendard's Hangul above the baseline (em), as in the PDF.
 const SIZE = 12;
-const MIDDLE = 0.367;
+const MIDDLE = 0.355;
 
 /** Placed in whole pixels like the text, or chip and text round apart line by line. */
 export function chipRenderer(chips: Chips, ink: FontInk) {
@@ -38,5 +38,6 @@ export const chipThemeCss = `${quoteCss}
 ${themed(":root.dark ")}{${darkPalette}}
 @media print{${themed("")}{--chip-ink:var(--chip-light-ink)!important;--chip-fill:var(--chip-light-fill)!important}}`;
 
-export const chipFontCss = (base: string) =>
-  `@font-face{font-family:"Document Chip";src:url("${base}${CHIP_FONT}") format("truetype");font-style:normal;font-weight:500;font-display:block}`;
+// font-display: block, as a fallback face would sit off-centre.
+export const chipFontCss = (url: string) =>
+  `@font-face{font-family:"Document Chip";src:url("${url}") format("woff2");font-style:normal;font-weight:500;font-display:block}`;

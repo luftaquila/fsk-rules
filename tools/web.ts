@@ -13,9 +13,9 @@ import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { renderDocument } from "./lib/web-document.ts";
 import { readWebFormat } from "./lib/web-format.ts";
-import { CHIP_FONT } from "./lib/chips.ts";
 import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
 import { popoverCss, popoverScript } from "./lib/popover.ts";
+import { writeWebFonts } from "./lib/web-fonts.ts";
 import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
 
@@ -44,16 +44,14 @@ const escape = (s: string) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 // KaTeX sets equation Hangul in a serif at 1.21em; .hangul_fallback restores the text face.
-const siteCss =`.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.document-content .katex .hangul_fallback{font-family:var(--vp-font-family-base);font-size:calc(1em / 1.21)}.VPLocalSearchBox .toggle-layout-button{display:none}`;
+const siteCss = `.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.document-content .katex .hangul_fallback{font-family:var(--vp-font-family-base);font-size:calc(1em / 1.21)}.VPLocalSearchBox .toggle-layout-button{display:none}`;
 
 rmSync(root, { recursive: true, force: true });
 mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
 mkdirSync(join(root, "public/fonts"), { recursive: true });
 mkdirSync(join(root, "public/images"), { recursive: true });
-for (const name of [CHIP_FONT, "Pretendard-LICENSE.txt"]) {
-  if (!existsSync(join(FONTS, name))) throw new Error(`fonts/${name}이 없습니다`);
-  copyFileSync(join(FONTS, name), join(root, "public/fonts", name));
-}
+mkdirSync(join(root, ".vitepress/theme/fonts"), { recursive: true });
+copyFileSync(join(FONTS, "Pretendard-LICENSE.txt"), join(root, "public/fonts/Pretendard-LICENSE.txt"));
 
 const media = new Map<string, string>();
 const images = (dir: string): string[] =>
@@ -141,15 +139,8 @@ const sidebar: SidebarItem[] = sidebarItems(
 );
 
 writeFileSync(
-  join(root, ".vitepress/theme/style.css"),
-  siteCss +
-    chipFontCss(base + "fonts/") +
-    chipThemeCss +
-    popoverCss(base),
-);
-writeFileSync(
   join(root, ".vitepress/theme/index.js"),
-  `import DefaultTheme from 'vitepress/theme';
+  `import DefaultTheme from 'vitepress/theme-without-fonts';
 import './style.css';
 ${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${popoverScript}
 export default {extends:DefaultTheme,enhanceApp(){
@@ -200,6 +191,30 @@ writeFileSync(
   join(root, ".vitepress/config.mjs"),
   `export default ${JSON.stringify({ ...configuration, outDir: dist })};\n`,
 );
+
+const siteText = (dir: string): string =>
+  readdirSync(dir, { withFileTypes: true })
+    .map((e) =>
+      e.isDirectory()
+        ? e.name === "public" ? "" : siteText(join(dir, e.name))
+        : /\.(md|mjs|js)$/.test(e.name) ? readFileSync(join(dir, e.name), "utf8") : "",
+    )
+    .join("");
+// In the theme, not public/, so Vite gives the fonts content-hashed names.
+const fonts = await writeWebFonts(siteText(root), join(root, ".vitepress/theme/fonts"));
+const medium = fonts.find((f) => f.weight === 500)!.file;
+writeFileSync(
+  join(root, ".vitepress/theme/style.css"),
+  fonts
+    .map(({ file, weight }) => `@font-face{font-family:"Pretendard";src:url("./fonts/${file}") format("woff2");font-style:normal;font-weight:${weight};font-display:swap}`)
+    .join("") +
+    `:root{--vp-font-family-base:"Pretendard",ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}` +
+    siteCss +
+    chipFontCss(`./fonts/${medium}`) +
+    chipThemeCss +
+    popoverCss(base),
+);
+
 rmSync(dist, { recursive: true, force: true });
 execFileSync(
   process.execPath,
