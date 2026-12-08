@@ -1,4 +1,4 @@
-# Formula Student Korea 차량기술규정
+# Formula Student Korea 규정
 
 ## Prerequisites
 

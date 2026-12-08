@@ -293,6 +293,8 @@
       v(1fr)
       block(width: 86%, {
         set par(justify: false, leading: 0.4em)
+        // A run of Latin words (Formula Student Korea) stays on one line.
+        show regex("[A-Za-z]+( [A-Za-z]+)*"): box
         fsk-balanced(head(size: size * 3.4, weight: "bold", fill: ink, fsk-words(title)))
       })
       if subtitle != none {
