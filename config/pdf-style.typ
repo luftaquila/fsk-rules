@@ -172,8 +172,8 @@
   let head(..args) = text(font: fsk-head-font, number-width: "tabular", ..args)
   set document(title: title) if title != none
   set text(lang: lang, font: fsk-font, size: size, fill: ink, spacing: fsk-word-space, tracking: fsk-tracking)
-  // Equation Hangul would take the math font's weight (Book 450, Pretendard Medium).
-  show math.equation: set text(weight: 400)
+  // Equation Hangul in Pretendard Regular, not an installed fallback font or the math font's weight (Book 450).
+  show math.equation: set text(font: ("New Computer Modern Math", ..fsk-font), weight: 400)
   set par(justify: true, leading: fsk-leading(size, pitch), spacing: gap(0.3))
   set block(spacing: gap(0.3))
   set page(
