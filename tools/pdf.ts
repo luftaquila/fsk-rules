@@ -13,24 +13,12 @@ import { parse, stringify } from "yaml";
 import { chipInk, chipLabels, chipOf, readChips } from "./lib/chips.ts";
 import { numberDocument } from "./lib/document-numbering.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
-import { PANDOC, TYPST } from "./fetch.ts";
+import { fetchTools } from "./fetch.ts";
 
 const BUILD = join(ROOT, ".build/pdf");
 const ENGINE = join(BUILD, ".engine");
 const TYPST_DIR = join(ROOT, "tools/typst");
 const output = resolve(process.argv[2] || join(ROOT, "out/rules.pdf"));
-
-/** The pinned tool from .tools/bin (node tools/fetch.ts), or else from PATH. */
-function tool(name: string, expected: string) {
-  const local = join(ROOT, ".tools/bin", name);
-  const command = existsSync(local) ? local : name;
-  const run = spawnSync(command, ["--version"], { encoding: "utf8" });
-  if (run.error || !run.stdout.startsWith(expected))
-    throw new Error(
-      `${name} ${expected.trim()}이 필요합니다 (make tools). 찾은 것: ${run.stdout?.split("\n")[0] || "없음"}`,
-    );
-  return command;
-}
 
 function run(command: string, args: string[], cwd: string) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -78,8 +66,7 @@ function metadata(front: Record<string, any>) {
   return data;
 }
 
-const pandoc = tool("pandoc", `pandoc ${PANDOC}\n`);
-const typst = tool("typst", `typst ${TYPST} `);
+const { pandoc, typst } = await fetchTools();
 for (const font of ["Pretendard-Regular.ttf", "Pretendard-Medium.ttf", "Pretendard-Bold.ttf"])
   if (!existsSync(join(FONTS, font))) throw new Error(`fonts/${font}이 없습니다`);
 

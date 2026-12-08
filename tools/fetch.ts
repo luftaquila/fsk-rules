@@ -114,6 +114,7 @@ export async function fetchTools() {
     if (!version(tool).startsWith(expected))
       throw new Error(`${tool}: 설치한 파일의 버전이 ${expected.trim()}이 아닙니다`);
   }
+  return { pandoc: join(bin, "pandoc"), typst: join(bin, "typst") };
 }
 
 if (import.meta.main) {
