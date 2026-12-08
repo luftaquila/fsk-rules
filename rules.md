@@ -869,9 +869,11 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 주 구조, 즉 메인 롤 후프, 전방 롤 후프, 측면 충격 구조, 롤 후프 지지대, 전방 벌크헤드 등은 다음 요구사항을 만족해야 한다.
 
 - 탄소를 0.1% 이상 함유한 원형의 일반강 또는 탄소강 튜브를 사용해야 한다.
-- 튜브는 아래 표에 제시된 규격 이상이어야 한다.
+- 튜브는 \ref{tbl-tube-size}에 제시된 규격 이상이어야 한다.
 - 사용한 강철 재료는 항복 강도 305 MPa, 인장 강도 365 MPa를 각각 초과해야 한다.
 - 검차 시 증빙자료(성분표, 시험성적서)를 SEF와 함께 제출해야 한다.
+
+: 사용 위치별 튜브 최소 규격 {#tbl-tube-size}
 
 | 사용 위치 | 원형(외경 × 두께) | 각형(가로 × 세로 × 두께) |
 | --- | --- | --- |
@@ -879,11 +881,11 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 | 측면 충격 구조, 전방 충격 보호 구조, 롤 후프 지지대 | 25 mm × 1.6 mm | 불가 |
 | 나머지 섀시 | 20 mm × 1.2 mm | 25 mm × 25 mm × 1.6 mm |
 
-합금강이나 다른 재료로 된 튜브를 사용하는 경우에도 위 표보다 얇은 튜브를 사용할 수 없다.
+합금강이나 다른 재료로 된 튜브를 사용하는 경우에도 \ref{tbl-tube-size}보다 얇은 튜브를 사용할 수 없다.
 
-> 주 구조 부재가 강관으로 제작되는 경우의 최소 요구사항은 표 2와 같다.
+> 주 구조 부재가 강관으로 제작되는 경우의 최소 요구사항은 \ref{tbl-min-material}와 같다.
 >
-> 표 2: 최소 재료 요구사항
+> : 최소 재료 요구사항 {#tbl-min-material}
 >
 > | 항목 또는 적용 | 최소 벽 두께 | 최소 단면적 | 최소 단면2차모멘트 |
 > | --- | --- | --- | --- |
@@ -1159,7 +1161,7 @@ SEF에는 주 구조의 모든 부재와 그 기계적 체결 상세를 보여 �
 
 #### 조항 {#clause-bolted-front-hoop}
 
-> 전방 롤 후프를 볼트로 체결하는 경우 전방 롤 후프에는 6개의 부착점이 필요하다. 전방 벌크헤드 지지 구조에 연결되는 부착점이 양쪽에 2개씩, 전방 롤 후프 지지대에 연결되는 부착점이 2개이다. 따라서 \ref{clause-bolted-attachment-load} 및 T 3.12.5에 따라 180 kN 하중에 대한 동등성을 입증해야 한다. [2028년 도입]
+> 전방 롤 후프를 볼트로 체결하는 경우 전방 롤 후프에는 6개의 부착점이 필요하다. 전방 벌크헤드 지지 구조에 연결되는 부착점이 양쪽에 2개씩, 전방 롤 후프 지지대에 연결되는 부착점이 2개이다. 따라서 \ref{clause-bolted-attachment-load}에 따라 180 kN 하중에 대한 동등성을 입증해야 한다. [2028년 도입]
 
 #### 조항 {#clause-laminated-front-hoop}
 
@@ -1715,7 +1717,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 #### 조항 {#clause-bent-harness-bar-joint}
 
-> 안전벨트가 직선이 아닌 튜브에 장착되는 경우, 이 튜브와 이 튜브가 장착되는 구조 사이의 접합부는 안전벨트 장착 튜브의 비틀림 회전을 방지하도록 측면도에서 노드 간 삼각구조를 이루는 튜브로 보강해야 한다. 이를 뒷받침하는 계산이 필요하다. 해석 방법: 부착점당 7 kN의 하중과 \ref{clause-shoulder-belt-angle}의 각도 범위를 사용하여, 굽은 어깨벨트 바의 노드 간 삼각구조의 부재에 굽힘과 전단이 함께 작용할 때의 응력이 T 3.2.4의 용접 상태 항복 강도보다 작고 기둥 좌굴로 파손되지 않음을 계산한다. 강도 해석을 수행하지 않는 경우 \ref{clause-bent-tube-support}을 적용한다. [2028년 도입]
+> 안전벨트가 직선이 아닌 튜브에 장착되는 경우, 이 튜브와 이 튜브가 장착되는 구조 사이의 접합부는 안전벨트 장착 튜브의 비틀림 회전을 방지하도록 측면도에서 노드 간 삼각구조를 이루는 튜브로 보강해야 한다. 이를 뒷받침하는 계산이 필요하다. 해석 방법: 부착점당 7 kN의 하중과 \ref{clause-shoulder-belt-angle}의 각도 범위를 사용하여, 굽은 어깨벨트 바의 노드 간 삼각구조의 부재에 굽힘과 전단이 함께 작용할 때의 응력이 용접 상태 항복 강도보다 작고 기둥 좌굴로 파손되지 않음을 계산한다. 강도 해석을 수행하지 않는 경우 \ref{clause-bent-tube-support}를 적용한다. [2028년 도입]
 
 #### 조항 {#clause-shoulder-bar-strength}
 
@@ -3404,11 +3406,11 @@ TS와 LVS 사이의 절연 거리가 항상 유지되도록 모든 부품과 배
 
 TS와 LVS가 같은 PCB에 있을 때 두 시스템은 필수 간격 이상 떨어져 있어야 하며, 각 영역은 보드에 명확하게 표시되어야 한다. 같은 PCB 위의 TS 회로 사이도 필수 간격 이상 떨어져 있어야 한다.
 
-PCB의 트레이스 등에 적용되는 필수 간격은 표 3의 조건을 만족해야 하며, 이때 전압은 두 도체 사이의 전위차를 의미한다. 공간거리와 연면거리의 요구사항을 모두 만족해야 한다. 절연 코팅을 한 경우에는 연면거리에 절연 코팅 시 연면거리의 요구사항을 적용한다.
+PCB의 트레이스 등에 적용되는 필수 간격은 \ref{tbl-pcb-spacing}의 조건을 만족해야 하며, 이때 전압은 두 도체 사이의 전위차를 의미한다. 공간거리와 연면거리의 요구사항을 모두 만족해야 한다. 절연 코팅을 한 경우에는 연면거리에 절연 코팅 시 연면거리의 요구사항을 적용한다.
 
 정격 전압이 최대 TS 전압 이상인 포토커플러와 같은 집적회로는 필수 간격을 만족하지 못하더라도 사용할 수 있다.
 
-표 3: TS와 LV 사이에 요구되는 간격
+: TS와 LV 사이에 요구되는 간격 {#tbl-pcb-spacing}
 
 | 전압 | 공간거리 | 연면거리 | 절연 코팅 시 연면거리 |
 | --- | --- | --- | --- |
@@ -3417,7 +3419,7 @@ PCB의 트레이스 등에 적용되는 필수 간격은 표 3의 조건을 만�
 | 150~300 V DC | 1.5 mm | 10 mm | 2.0 mm |
 | 300~600 V DC | 3.0 mm | 20 mm | 4.0 mm |
 
-연면거리를 만족하기 위한 구조물 또는 공극은 폭이 1.5 mm 이상이어야 한다. 표 3의 절연 코팅은 PCB 기판 위의 절연 코팅을 뜻하며, 솔더 레지스트는 절연 코팅으로 인정하지 않는다.
+연면거리를 만족하기 위한 구조물 또는 공극은 폭이 1.5 mm 이상이어야 한다. \ref{tbl-pcb-spacing}의 절연 코팅은 PCB 기판 위의 절연 코팅을 뜻하며, 솔더 레지스트는 절연 코팅으로 인정하지 않는다.
 
 #### 조항 {#clause-ts-lvs-spacing-evidence}
 
@@ -3930,7 +3932,7 @@ TSAC를 전기 전도성 재료로 만드는 경우, 절연 장벽은 \ref{claus
 
 #### 조항 {#clause-tsac-attachment-methods}
 
-TSAC는 다음 두 방식 중 하나로 차량에 부착해야 하며, \ref{clause-tsac-attachment-points}을 만족해야 한다.
+TSAC는 다음 두 방식 중 하나로 차량에 부착해야 하며, \ref{clause-tsac-attachment-points}을 만족해야 한다. (2028년 대체 예정)
 
 코너 고정 방식은 다음을 만족해야 한다.
 
@@ -3948,7 +3950,7 @@ TSAC는 다음 두 방식 중 하나로 차량에 부착해야 하며, \ref{clau
 - 각 부착점은 장착부, 백 플레이트 및 백 플레이트 인서트를 포함하며, 모든 방향에서 20 kN을 견딜 수 있어야 한다. 이 하중을 시험 하중으로 한다.
 - 각 부착점이 별도의 부착점으로 계산되려면 서로 50 mm 이상 떨어져 있어야 한다.
 
-TSAC, TSAC의 섀시 장착부 및 각 셀의 TSAC 장착부는 \ref{clause-tsac-mounting-accelerations}에 정의된 가속도를 견디도록 설계해야 한다. 모든 TSAC 부착점은 \ref{clause-tsac-attachment-points}을 따라야 한다. \ref{clause-tsac-material}의 재료로 만든 TSAC는 이 규정을 만족하기 위해 추가 보강이 필요할 수 있다. 이 규정을 만족하기 위해 접착 조인트를 사용하는 경우 \ref{clause-bonded-joints}이 적용된다. (2028년 대체 예정)
+> TSAC, TSAC의 섀시 장착부 및 각 셀의 TSAC 장착부는 \ref{clause-tsac-mounting-accelerations}에 정의된 가속도를 견디도록 설계해야 한다. 모든 TSAC 부착점은 \ref{clause-tsac-attachment-points}을 따라야 한다. \ref{clause-tsac-material}의 재료로 만든 TSAC는 이 규정을 만족하기 위해 추가 보강이 필요할 수 있다. 이 규정을 만족하기 위해 접착 조인트를 사용하는 경우 \ref{clause-bonded-joints}이 적용된다. [2028년 도입]
 
 #### 조항 {#clause-tsac-attachment-points}
 
@@ -4336,22 +4338,22 @@ TSAC는 핸드카트에 장착된 후 핸드카트를 정상적으로 사용할 
 | --- | --- | --- |
 | AIP | Anti Intrusion Plate | 침입 방지판 |
 | AIR | Accumulator Isolation Relay | 축전지 절연 릴레이 |
-| BMS | Battery Management System | 축전지 관리 시스템 |
 | APPS | Accelerator Pedal Position Sensor | 가속 페달 위치 센서 |
 | ASES | Accumulator Structural Equivalency Spreadsheet | 축전지 구조 동등성 스프레드시트 |
+| BMS | Battery Management System | 축전지 관리 시스템 |
 | BOTS | Brake Over-Travel Switch | 제동장치 미작동 감지장치 |
-| BSPD | Brake System Plausibility Device | 제동시스템 타당성 장치 |
 | BSE | Brake System Encoder | 브레이크 시스템 인코더 |
-| CGS | Compressed Gas System | 압축가스 시스템 |
+| BSPD | Brake System Plausibility Device | 제동시스템 타당성 장치 |
 | CF | C-Formula | 내연기관포뮬러 |
+| CGS | Compressed Gas System | 압축가스 시스템 |
 | DI | Direct Injection | 직접 분사 |
 | DNF | Did Not Finish | 미완주 |
 | ECU | Electronic Control Unit | 전자 제어 장치 |
+| EF | E-Formula | 전기포뮬러 |
 | EI | Flexural Rigidity | 굽힘 강성 |
 | ESF | Electrical System Form | 전기 시스템 보고서 |
 | ESO | Electrical System Officer | 전기시스템 관리자 |
 | ETC | Electronic Throttle Control | 전자식 스로틀 제어 |
-| EF | E-Formula | 전기포뮬러 |
 | FDM | Fused Deposition Modeling | 용융 적층 모델링 |
 | FHR | Frontal Head Restraint | 전방 머리 지지 장치 |
 | FMEA | Failure Mode and Effect Analysis | 안전분석보고서 |
