@@ -39,8 +39,7 @@ jobs:
         run: |
           pdf="fsk-rules-$GITHUB_REF_NAME.pdf"
           mv rules.pdf "$pdf"
-          sha256sum "$pdf" > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" "$pdf" SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --verify-tag
+          gh release create "$GITHUB_REF_NAME" "$pdf" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --verify-tag
 
   pages:
     needs: release
