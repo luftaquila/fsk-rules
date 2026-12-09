@@ -95,7 +95,8 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
   md.renderer.rules.tex = (tokens, i) => {
     const label = tokens[i].content;
     if (!label) return "";
-    return `<a href="#${escape(target(label))}">${escape(reference(label))}</a>`;
+    // No break inside the number, as in 그림 10 or EF 3.1.3; the PDF does the same.
+    return `<a href="#${escape(target(label))}">${escape(reference(label)).replaceAll(" ", "\u00a0")}</a>`;
   };
   const resolve = (href: string, image = false): string => {
     if (href.startsWith("#")) return "#" + target(href.slice(1));

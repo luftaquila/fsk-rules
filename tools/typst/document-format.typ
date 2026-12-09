@@ -145,7 +145,8 @@
   show figure.caption: it => if caption-spec(it.kind).at("enabled", default: false) { figure-caption(it) } else { it }
   show ref: it => {
     let text = if enabled("headings") or enabled("lists") or enabled("figures") or enabled("tables") { reference(it) }
-    if text == none { it } else { link(it.target, text) }
+    // No break inside the number, as in 그림 10 or EF 3.1.3.
+    if text == none { it } else { link(it.target, text.replace(" ", "\u{a0}")) }
   }
   body
 }
