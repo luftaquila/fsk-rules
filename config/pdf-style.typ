@@ -149,6 +149,7 @@
 
 #let fsk-style(
   title: none,
+  year: none,
   subtitle: none,
   date: none,
   lang: "ko",
@@ -170,7 +171,8 @@
   let small = size * 0.8
   let num = size * 0.88               // clause numbers
   let head(..args) = text(font: fsk-head-font, number-width: "tabular", ..args)
-  set document(title: title) if title != none
+  let full-title = if title == none or year == none { title } else [#year #title]
+  set document(title: full-title) if title != none
   set text(lang: lang, font: fsk-font, size: size, fill: ink, spacing: fsk-word-space, tracking: fsk-tracking)
   // Equation Hangul in Pretendard Regular, not an installed fallback font or the math font's weight (Book 450).
   show math.equation: set text(font: ("New Computer Modern Math", ..fsk-font), weight: 400)
@@ -193,7 +195,7 @@
     footer: context {
       if here().page() == 1 { return }
       pad(left: -gutter, head(size: small, fill: muted, grid(columns: (1fr, auto),
-        align(left + horizon, [#title#if subtitle != none [ · #subtitle]]),
+        align(left + horizon, [#full-title#if subtitle != none [ · #subtitle]]),
         align(right + horizon, text(size: size * 0.92, weight: "bold", fill: accent, counter(page).display())),
       )))
     },
@@ -288,10 +290,14 @@
   }
 
   if title != none {
-    page(header: none, footer: none, margin: (left: side, right: side, top: 30mm, bottom: 24mm), {
+    page(header: none, footer: none, margin: (left: side, right: side, top: 30mm, bottom: 28.5mm), {
       box(width: 24mm, height: 3pt, fill: accent)
       v(1fr)
-      block(width: 86%, {
+      if year != none {
+        head(size: size * 5.6, weight: "bold", fill: accent, year)
+        v(gap(0.4))
+      }
+      block({
         set par(justify: false, leading: 0.4em)
         // A run of Latin words (Formula Student Korea) stays on one line.
         show regex("[A-Za-z]+( [A-Za-z]+)*"): box
@@ -301,10 +307,12 @@
         v(6mm)
         head(size: size * 1.5, weight: "medium", fill: muted, subtitle)
       }
-      v(20mm)
+      if date != none {
+        v(2mm)
+        head(size: size * 1.1, fill: muted, number-width: "proportional", spacing: 100%, date)
+      }
+      v(32mm)
       line(length: 100%, stroke: 0.6pt + hair)
-      v(gap(0.2))
-      head(size: small, fill: muted, if date != none { date } else [ ])
     })
   }
   document-format.copy-title.update(_ => fsk-bookmark-title)

@@ -47,8 +47,7 @@ function metadata(front: Record<string, any>) {
   for (const k of Object.keys(front).filter((k) => ![...PDF_SETTINGS, ...WEB_SETTINGS].includes(k)).sort())
     console.warn(`WARNING: Setting ${k} is not used`);
   const data: Record<string, any> = {};
-  for (const k of PDF_SETTINGS) if (k in front && k !== "date-format" && k !== "year") data[k] = front[k];
-  if (data.title != null && front.year != null) data.title = `${data.title} ${front.year}`;
+  for (const k of PDF_SETTINGS) if (k in front && k !== "date-format") data[k] = front[k];
   let date: unknown = data.date;
   if (typeof date === "string" && ["today", "now", "last-modified"].includes(date.trim()))
     date = new Date(new Date().toISOString().slice(0, 10));
