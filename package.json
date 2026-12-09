@@ -6,10 +6,8 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "build": "npm run pdf && npm run web",
-    "pdf": "node tools/pdf.ts",
-    "web": "node tools/web.ts",
-    "serve": "npm run web && vitepress preview .build/web --port 8000",
+    "build": "node tools/pdf.ts && node tools/web.ts",
+    "serve": "npm run build && vitepress preview .build/web --port 8000",
     "tools": "node tools/fetch.ts",
     "clean": "node -e \"for (const d of ['.build', 'output']) require('node:fs').rmSync(d, { recursive: true, force: true })\""
   },
