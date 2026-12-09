@@ -17,7 +17,8 @@ import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
 import { popoverCss, popoverScript } from "./lib/popover.ts";
 import { writeWebFonts } from "./lib/web-fonts.ts";
 import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
-import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
+import { imagePaths } from "./lib/images.ts";
+import { CONFIG, FONTS, ROOT, SOURCE } from "./lib/paths.ts";
 
 const { values, positionals } = parseArgs({
   options: { base: { type: "string", default: "/" } },
@@ -53,17 +54,8 @@ mkdirSync(join(root, "public/images"), { recursive: true });
 mkdirSync(join(root, ".vitepress/theme/fonts"), { recursive: true });
 copyFileSync(join(FONTS, "Pretendard-LICENSE.txt"), join(root, "public/fonts/Pretendard-LICENSE.txt"));
 
-// Keyed with "/" on Windows too, as the rules write image paths.
 const media = new Map<string, string>();
-const images = (dir: string): string[] =>
-  readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory()
-      ? images(`${dir}/${e.name}`)
-      : /\.(png|jpe?g)$/i.test(e.name)
-        ? [`${dir}/${e.name}`]
-        : [],
-  );
-for (const path of images(IMAGES).sort()) {
+for (const path of imagePaths().sort()) {
   const url = `/images/${basename(path)}`;
   const same = [...media].find(([, u]) => u === url);
   if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
