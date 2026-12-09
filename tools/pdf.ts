@@ -82,8 +82,7 @@ run(pandoc, [join(ENGINE, "input.md"), "-f", "markdown-citations", "-t", "typst"
   "--template", join(template, "template.typ"), "--wrap=none", "--syntax-highlighting=none",
   "--metadata-file", join(ENGINE, "metadata.yml"), "-L", join(ENGINE, "filter.lua"), "-o", converted], BUILD);
 
-// What typst reads, written only once pandoc has succeeded and all at once with main,
-// so typst watch never compiles new numbering or chips against the previous text.
+// What typst reads, written together once pandoc succeeds, so typst watch never sees a mix.
 put(SOURCE, source);
 for (const path of imagePaths()) put(path, readFileSync(join(ROOT, path)));
 for (const path of typstFiles) put(join(".engine", path), readFileSync(join(TYPST_DIR, path)));
