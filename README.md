@@ -23,6 +23,6 @@ npm ci
 
 ```sh
 npm run build   # web and PDF into output
-npm run serve   # live preview at localhost:8000
+npm run serve   # live preview at localhost:5173
 npm run clean   # remove .build and output
 ```

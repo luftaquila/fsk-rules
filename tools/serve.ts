@@ -6,7 +6,6 @@ import { fetchTools } from "./fetch.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
 
 // Live preview with the VitePress dev server and typst watch; not the published build.
-const PORT = "8000";
 const WEB = join(ROOT, ".build/dev/web");
 const PDF = join(ROOT, ".build/dev/pdf");
 
@@ -101,7 +100,9 @@ const start = (name: string, command: string, args: string[], show = (_: string)
   });
   children.push(child);
 };
-start("web", process.execPath, [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "dev", WEB, "--port", PORT]);
+// Arguments after npm run serve -- go to the VitePress dev server, such as --host or --port.
+start("web", process.execPath,
+  [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "dev", WEB, ...process.argv.slice(2)]);
 // Piped, typst repeats its status block on each compile; keep the result lines and diagnostics.
 start(
   "pdf",
