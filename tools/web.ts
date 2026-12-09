@@ -1,31 +1,28 @@
 import { execFileSync } from "node:child_process";
-import {
-  copyFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { renderDocument } from "./lib/web-document.ts";
 import { readWebFormat } from "./lib/web-format.ts";
 import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
 import { popoverCss, popoverScript } from "./lib/popover.ts";
-import { writeWebFonts } from "./lib/web-fonts.ts";
+import { wholeWebFonts, writeWebFonts } from "./lib/web-fonts.ts";
+import { buildTree } from "./lib/build-tree.ts";
 import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
 import { imagePaths } from "./lib/images.ts";
 import { CONFIG, FONTS, ROOT, SOURCE } from "./lib/paths.ts";
 
 const { values, positionals } = parseArgs({
-  options: { base: { type: "string", default: "/" } },
+  options: {
+    base: { type: "string", default: "/" },
+    // For npm run serve: no fresh folder, whole fonts, and no VitePress build.
+    dev: { type: "boolean", default: false },
+  },
   allowPositionals: true,
 });
 const base = values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
-const root = join(ROOT, ".build/web");
+const root = join(ROOT, values.dev ? ".build/dev/web" : ".build/web");
 // VitePress empties this folder, so the PDF is built into it afterwards.
 const dist = resolve(positionals[0] || join(ROOT, "output"));
 
@@ -50,12 +47,9 @@ const siteCss = `.document-content{word-break:keep-all;overflow-wrap:break-word}
 // Font Awesome draws file-pdf below its viewBox.
 const pdfIconCss = `.VPSocialLink svg{overflow:visible;transform:translateY(-.6px)}`;
 
-rmSync(root, { recursive: true, force: true });
-mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
-mkdirSync(join(root, "public/fonts"), { recursive: true });
-mkdirSync(join(root, "public/images"), { recursive: true });
-mkdirSync(join(root, ".vitepress/theme/fonts"), { recursive: true });
-copyFileSync(join(FONTS, "Pretendard-LICENSE.txt"), join(root, "public/fonts/Pretendard-LICENSE.txt"));
+if (!values.dev) rmSync(root, { recursive: true, force: true });
+const { put, prune } = buildTree(root);
+put("public/fonts/Pretendard-LICENSE.txt", readFileSync(join(FONTS, "Pretendard-LICENSE.txt")));
 
 const media = new Map<string, string>();
 for (const path of imagePaths().sort()) {
@@ -63,7 +57,7 @@ for (const path of imagePaths().sort()) {
   const same = [...media].find(([, u]) => u === url);
   if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
   media.set(path, url);
-  copyFileSync(join(ROOT, path), join(root, "public", url));
+  put(join("public", url), readFileSync(join(ROOT, path)));
 }
 
 const numberId = (number: string) => {
@@ -113,14 +107,11 @@ const html = (value: string, path: string) =>
       (_, level, attrs, id, title) =>
         `<h${level}${attrs} tabindex="-1">${title}<a class="header-anchor" href="#${id}" aria-label="Permalink to this heading">​</a></h${level}>`,
     );
-const writePage = (path: string, title: string, value: string) => {
-  const destination = join(root, path);
-  mkdirSync(dirname(destination), { recursive: true });
-  writeFileSync(
-    destination,
+const writePage = (path: string, title: string, value: string) =>
+  put(
+    path,
     `---\ntitle: ${JSON.stringify(title)}\n---\n\n<div v-pre class="document-content">\n\n${html(value, file.path)}\n\n</div>\n`,
   );
-};
 writePage(
   "index.md",
   title,
@@ -134,8 +125,8 @@ const sidebar: SidebarItem[] = sidebarItems(
   (page) => `/${slugs.get(page)}`,
 );
 
-writeFileSync(
-  join(root, ".vitepress/theme/index.js"),
+put(
+  ".vitepress/theme/index.js",
   `import DefaultTheme from 'vitepress/theme-without-fonts';
 import './style.css';
 ${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${popoverScript}
@@ -190,8 +181,8 @@ const configuration = {
     sidebarMenuLabel: "목차",
   },
 };
-writeFileSync(
-  join(root, ".vitepress/config.mjs"),
+put(
+  ".vitepress/config.mjs",
   `export default ${JSON.stringify({ ...configuration, outDir: dist })};\n`,
 );
 
@@ -204,25 +195,39 @@ const siteText = (dir: string): string =>
     )
     .join("");
 // In the theme, not public/, so Vite gives the fonts content-hashed names.
-const fonts = await writeWebFonts(siteText(root), join(root, ".vitepress/theme/fonts"));
+const fontDir = join(root, ".vitepress/theme/fonts");
+let fonts: { file: string; weight: number }[];
+if (values.dev) {
+  fonts = wholeWebFonts();
+  for (const { file } of fonts) put(join(".vitepress/theme/fonts", file), readFileSync(join(FONTS, file)));
+} else {
+  mkdirSync(fontDir, { recursive: true });
+  fonts = await writeWebFonts(siteText(root), fontDir);
+}
+const fontFormat = (file: string) => (file.endsWith(".ttf") ? "truetype" : "woff2");
 const medium = fonts.find((f) => f.weight === 500)!.file;
-writeFileSync(
-  join(root, ".vitepress/theme/style.css"),
+put(
+  ".vitepress/theme/style.css",
   fonts
-    .map(({ file, weight }) => `@font-face{font-family:"Pretendard";src:url("./fonts/${file}") format("woff2");font-style:normal;font-weight:${weight};font-display:swap}`)
+    .map(({ file, weight }) => `@font-face{font-family:"Pretendard";src:url("./fonts/${file}") format("${fontFormat(file)}");font-style:normal;font-weight:${weight};font-display:swap}`)
     .join("") +
     `:root{--vp-font-family-base:"Pretendard",ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}` +
     siteCss +
     pdfIconCss +
-    chipFontCss(`./fonts/${medium}`) +
+    chipFontCss(`./fonts/${medium}`, fontFormat(medium)) +
     chipThemeCss +
     popoverCss(base),
 );
 
-rmSync(dist, { recursive: true, force: true });
-execFileSync(
-  process.execPath,
-  [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "build", root],
-  { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] },
-);
-console.log(`${dist} (base ${base})`);
+if (values.dev) {
+  // The dev server keeps its cache there, and npm run serve has typst write the PDF there.
+  prune([".vitepress/cache", "public/rules.pdf"]);
+} else {
+  rmSync(dist, { recursive: true, force: true });
+  execFileSync(
+    process.execPath,
+    [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "build", root],
+    { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] },
+  );
+  console.log(`${dist} (base ${base})`);
+}

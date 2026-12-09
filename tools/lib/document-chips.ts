@@ -39,5 +39,5 @@ ${themed(":root.dark ")}{${darkPalette}}
 @media print{${themed("")}{--chip-ink:var(--chip-light-ink)!important;--chip-fill:var(--chip-light-fill)!important}}`;
 
 // font-display: block, as a fallback face would sit off-centre.
-export const chipFontCss = (url: string) =>
-  `@font-face{font-family:"Document Chip";src:url("${url}") format("woff2");font-style:normal;font-weight:500;font-display:block}`;
+export const chipFontCss = (url: string, format = "woff2") =>
+  `@font-face{font-family:"Document Chip";src:url("${url}") format("${format}");font-style:normal;font-weight:500;font-display:block}`;

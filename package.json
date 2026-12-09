@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build": "node tools/web.ts && node tools/pdf.ts",
-    "serve": "npm run build && vitepress preview .build/web --port 8000",
+    "serve": "node tools/serve.ts",
     "tools": "node tools/fetch.ts",
     "clean": "node -e \"for (const d of ['.build', 'output']) require('node:fs').rmSync(d, { recursive: true, force: true })\""
   },

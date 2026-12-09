@@ -18,6 +18,10 @@ const ALWAYS = [
   [0x3131, 0x318e],
 ];
 
+// The dev server takes the whole fonts, so nothing is subset on each save.
+export const wholeWebFonts = () =>
+  WEIGHTS.map(([name, weight]) => ({ file: `${name}.ttf`, weight }));
+
 export async function writeWebFonts(text: string, dir: string) {
   const chars = new Set(text);
   for (const [from, to] of ALWAYS)
