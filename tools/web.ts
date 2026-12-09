@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:f
 import { basename, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parse } from "yaml";
+import { documentDate } from "./lib/document-date.ts";
 import { renderDocument } from "./lib/web-document.ts";
 import { readWebFormat } from "./lib/web-format.ts";
 import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
@@ -112,10 +113,16 @@ const writePage = (path: string, title: string, value: string) =>
     path,
     `---\ntitle: ${JSON.stringify(title)}\n---\n\n<div v-pre class="document-content">\n\n${html(value, file.path)}\n\n</div>\n`,
   );
+// Under the title, as on the PDF cover.
+const byline = [front.subtitle, documentDate(front.date, front["date-format"])]
+  .filter((value) => value != null && value !== "")
+  .map((value) => `<p>${escape(String(value))}</p>`)
+  .join("");
 writePage(
   "index.md",
   title,
   `<h1 id="document-title">${escape(title)}</h1>` +
+    byline +
     (doc.pages.length ? doc.introduction : doc.html),
 );
 for (const page of doc.pages)

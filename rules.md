@@ -2,6 +2,7 @@
 title: Formula Student Korea 규정
 year: 2027
 subtitle: 한국자동차공학회
+date: 시행 2026. 12. 9. (임시)
 lang: ko
 toc: true
 toc-depth: 3
