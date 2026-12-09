@@ -23,8 +23,8 @@ npm run build
 ```
 
 ```sh
-npm run pdf     # out/rules.pdf
-npm run web     # out/web
+npm run pdf     # output/rules.pdf
+npm run web     # output/web
 npm run serve   # web document at http://localhost:8000
-npm run clean   # remove .build and out
+npm run clean   # remove .build and output
 ```

@@ -19,7 +19,7 @@ import { fetchTools } from "./fetch.ts";
 const BUILD = join(ROOT, ".build/pdf");
 const ENGINE = join(BUILD, ".engine");
 const TYPST_DIR = join(ROOT, "tools/typst");
-const output = resolve(process.argv[2] || join(ROOT, "out/rules.pdf"));
+const output = resolve(process.argv[2] || join(ROOT, "output/rules.pdf"));
 
 function run(command: string, args: string[], cwd: string) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });

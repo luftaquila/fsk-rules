@@ -1,5 +1,5 @@
 node_modules/
 .tools/
 .build/
-out/
+output/
 __pycache__/
