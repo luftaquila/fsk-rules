@@ -44,6 +44,19 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
   let math = false;
   const md = new MarkdownIt({ html: false, linkify: true, breaks: false });
   const escape = md.utils.escapeHtml;
+  // keep-all still breaks a word with Hangul before ( or after %; .word holds it, as the PDF's box does.
+  // A closing . , : ; stays out, where no line starts anyway.
+  const words = (text: string) =>
+    text
+      .split(/(\s+)/)
+      .map((part) => {
+        const [, word, end] = /^(.*?)([.,:;]*)$/su.exec(part)!;
+        return /\p{Script=Hangul}/u.test(word) && /[^\p{L}\p{N}\p{M}]/u.test(word)
+          ? `<span class="word">${escape(word)}</span>${escape(end)}`
+          : escape(part);
+      })
+      .join("");
+  md.renderer.rules.text = (tokens, i) => words(tokens[i].content);
   const reference = (id: string) => references[id] || id;
   // After the link rule, so links, images, escapes and code keep their meaning.
   md.inline.ruler.after("link", "document_chip", (state, silent) => {
@@ -122,14 +135,14 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
       id = token.attrGet("id");
     const img = `<img src="${escape(src)}" alt="${escape(token.content)}" loading="lazy"${width ? ` style="width:${escape(width)}"` : ""}>`;
     return token.meta?.figure
-      ? `<figure${id ? ` id="${escape(id)}"` : ""}>${img}<figcaption>${escape(token.meta.caption)}</figcaption></figure>`
+      ? `<figure${id ? ` id="${escape(id)}"` : ""}>${img}<figcaption>${words(token.meta.caption)}</figcaption></figure>`
       : img;
   };
   // The caption paragraph is hidden by numberTokens and shown here instead.
   md.renderer.rules.table_open = (tokens, i, _o, _e, renderer) => {
     const table = tokens[i].meta?.table;
     if (!table) return renderer.renderToken(tokens, i, _o);
-    return `<table${table.id ? ` id="${escape(table.id)}"` : ""}><caption>${escape(table.caption)}</caption>\n`;
+    return `<table${table.id ? ` id="${escape(table.id)}"` : ""}><caption>${words(table.caption)}</caption>\n`;
   };
   md.renderer.rules.link_open = (tokens, i, _o, _e, renderer) => {
     tokens[i].attrSet("href", resolve(tokens[i].attrGet("href") || ""));
