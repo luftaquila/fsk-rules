@@ -26,7 +26,7 @@ const { values, positionals } = parseArgs({
 });
 const base = values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
 const root = join(ROOT, ".build/web");
-const dist = resolve(positionals[0] || join(ROOT, "out/web"));
+const dist = resolve(positionals[0] || join(ROOT, "output/web"));
 
 const read = (name: string) =>
   existsSync(join(CONFIG, name)) ? readFileSync(join(CONFIG, name), "utf8") : undefined;
