@@ -26,7 +26,8 @@ const { values, positionals } = parseArgs({
 });
 const base = values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
 const root = join(ROOT, ".build/web");
-const dist = resolve(positionals[0] || join(ROOT, "output/web"));
+// VitePress empties this folder, so the PDF is built into it afterwards.
+const dist = resolve(positionals[0] || join(ROOT, "output"));
 
 const read = (name: string) =>
   existsSync(join(CONFIG, name)) ? readFileSync(join(CONFIG, name), "utf8") : undefined;
@@ -46,6 +47,8 @@ const escape = (s: string) =>
     .replaceAll('"', "&quot;");
 // KaTeX sets equation Hangul in a serif at 1.21em; .hangul_fallback restores the text face.
 const siteCss = `.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.document-content .katex .hangul_fallback{font-family:var(--vp-font-family-base);font-size:calc(1em / 1.21)}.VPLocalSearchBox .toggle-layout-button{display:none}`;
+// Font Awesome draws file-pdf below its viewBox.
+const pdfIconCss = `.VPSocialLink svg{overflow:visible;transform:translateY(-.6px)}`;
 
 rmSync(root, { recursive: true, force: true });
 mkdirSync(join(root, ".vitepress/theme"), { recursive: true });
@@ -155,6 +158,13 @@ const configuration = {
   themeConfig: {
     siteTitle: format.shortTitle && escape(withYear(format.shortTitle)),
     nav: [],
+    socialLinks: [
+      {
+        icon: { svg: readFileSync(join(ROOT, "tools/icons/file-pdf.svg"), "utf8").trim() },
+        link: `${base}rules.pdf`,
+        ariaLabel: "PDF 문서",
+      },
+    ],
     sidebar,
     search: {
       provider: "local",
@@ -203,6 +213,7 @@ writeFileSync(
     .join("") +
     `:root{--vp-font-family-base:"Pretendard",ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}` +
     siteCss +
+    pdfIconCss +
     chipFontCss(`./fonts/${medium}`) +
     chipThemeCss +
     popoverCss(base),
