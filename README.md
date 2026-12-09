@@ -13,12 +13,15 @@ winget install -e --id Git.Git
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-## Build
-
 ```sh
 git clone https://github.com/luftaquila/fsk-rules.git
 cd fsk-rules
 npm ci
+```
+
+## Build
+
+```sh
 npm run build   # web document in output, with output/rules.pdf
 npm run serve   # live preview of the web document and PDF at http://localhost:8000
 npm run clean   # remove .build and output
