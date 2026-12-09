@@ -2,6 +2,9 @@
 $if(title)$
   title: [$title$],
 $endif$
+$if(year)$
+  year: [$year$],
+$endif$
 $if(subtitle)$
   subtitle: [$subtitle$],
 $endif$
