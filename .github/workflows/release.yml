@@ -60,7 +60,7 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
-      - run: npm run web -- --base "/${{ github.event.repository.name }}/"
+      - run: node tools/web.ts --base "/${{ github.event.repository.name }}/"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: output/web
