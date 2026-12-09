@@ -608,7 +608,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 노드 간 삼각구조는 \ref{fig-node-triangulation}과 같이 한 평면에 투영된 섀시 부재의 배열로, 임의의 노드에 임의 방향의 동일 평면 하중이 작용할 때 섀시 부재에 인장력 또는 압축력만 발생하는 배열을 의미한다.
 
-![섀시 부재의 노드 간 삼각구조의 올바른 예와 잘못된 예](images/node-triangulation.png){#fig-node-triangulation width=97%}
+![섀시 부재의 노드 간 삼각구조의 올바른 예와 잘못된 예](assets/images/node-triangulation.png){#fig-node-triangulation width=97%}
 
 #### 조항 {#clause-primary-structure}
 
@@ -661,9 +661,9 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 예시는 \ref{fig-surface-envelope}과 같다.
 
-![전복 보호 영역](images/rollover-envelope.png){#fig-rollover-envelope width=98%}
+![전복 보호 영역](assets/images/rollover-envelope.png){#fig-rollover-envelope width=98%}
 
-![표면 영역](images/surface-envelope.png){#fig-surface-envelope width=98%}
+![표면 영역](assets/images/surface-envelope.png){#fig-surface-envelope width=98%}
 
 ### 재료 정의 {#section-material-definitions}
 
@@ -707,7 +707,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 > - 휠이 직진 방향을 향한 상태에서 전륜 및 후륜 타이어를 측면에서 보았을 때, 타이어 앞끝에서 75 mm 앞쪽과 뒤끝에서 75 mm 뒤쪽에 수직선을 그어 그 사이를 금지 영역으로 정한다. 이 영역은 휠과 타이어로 구성된 조립체의 내측 평면에서 차량 바깥쪽으로 무한히 이어지며, 후륜에서는 지면에서 700 mm 높이까지로 제한한다. 차량의 어떤 부분도 이 영역에 들어가지 않아야 한다.
 > - 후륜 타이어의 최상단부터 지면에서 700 mm 높이까지는 타이어 내측 평면에서 차량 안쪽으로 150 mm까지 추가 금지 영역을 둔다. 이 영역의 앞뒤 경계는 앞 항목에서 정한 후륜 타이어의 금지 영역과 같다. 현가장치 부품은 이 추가 금지 영역의 적용 대상에서 제외한다.
 >
-> ![오픈 휠 차량의 금지 영역](images/open-wheel-keepout.png){#fig-open-wheel-keepout width=99%}
+> ![오픈 휠 차량의 금지 영역](assets/images/open-wheel-keepout.png){#fig-open-wheel-keepout width=99%}
 >
 > [2028년 도입]
 
@@ -1171,7 +1171,7 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 
 전방 롤 후프를 모노코크에 완전히 적층하는 것은 허용한다. 완전 적층은 \ref{fig-front-hoop-laminate}와 같이 전방 롤 후프의 둘레 전체를 적층재로 감싸는 것을 의미한다. \ref{clause-roll-hoop-composite-attachment}와의 동등성을 SEF에서 입증해야 한다. 전방 롤 후프를 감싸는 적층재는 각 측면에서 25 mm 이상 겹쳐야 하며, 연결되는 적층재와 적층 구성이 같아야 한다.
 
-![전방 롤 후프 적층 요구사항](images/front-hoop-laminate.png){#fig-front-hoop-laminate width=84%}
+![전방 롤 후프 적층 요구사항](assets/images/front-hoop-laminate.png){#fig-front-hoop-laminate width=84%}
 
 ### 메인 롤 후프 지지대 {#section-main-hoop-bracing}
 
@@ -1246,7 +1246,7 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 - > 상부 부재는 전방 롤 후프와 메인 롤 후프 사이 섀시 내부 최저점보다 240~320 mm 높은 위치에 있어야 한다. [2028년 도입]
 - 대각 부재는 상부 부재와 하부 부재를 연결하고 메인 롤 후프와 전방 롤 후프에도 연결되어야 한다. 여러 부재로 구성된 경우, 대각 부재의 한쪽 끝단은 연결되어 트러스 구조를 이루어야 한다.
 
-![측면 충격 구조](images/side-impact.png){#fig-side-impact width=96%}
+![측면 충격 구조](assets/images/side-impact.png){#fig-side-impact width=96%}
 
 #### 조항 {#clause-other-impact-structures}
 
@@ -1270,7 +1270,7 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 - 수직 충격 구조의 흡수 에너지는 기준 강관 2개의 흡수 에너지와 동등해야 하며 65 J를 초과해야 한다.
 - 둘레 전단 강도는 7.5 kN 이상이어야 한다.
 
-![모노코크의 측면 충격 구조](images/side-impact-monocoque.png){#fig-side-impact-monocoque width=50%}
+![모노코크의 측면 충격 구조](assets/images/side-impact-monocoque.png){#fig-side-impact-monocoque width=50%}
 
 #### 조항 {#clause-rear-impact-structure}
 
@@ -1294,7 +1294,7 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 
 전방 롤 후프 지지대, 메인 롤 후프 지지대 및 메인 롤 후프 지지대 지지부를 주요 구조에 부착할 때 \ref{fig-bolted-bracing-support}과 같이 볼트가 튜브 중심선상에 있으면 호칭 M10, 강도 등급 8.8의 볼트 1개로 충분하다.
 
-![볼트 체결식 롤 후프 지지대 지지부](images/bolted-bracing-support.png){#fig-bolted-bracing-support width=70%}
+![볼트 체결식 롤 후프 지지대 지지부](assets/images/bolted-bracing-support.png){#fig-bolted-bracing-support width=70%}
 
 #### 조항 {#clause-bolted-panel-fasteners}
 
@@ -1449,7 +1449,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 운전자가 정상적으로 착석하고 발이 페달에 닿아 있을 때 운전자의 발과 다리는 주요 구조 내부에 완전히 포함되어야 한다. 측면도 및 정면도에서 운전자 발 또는 다리의 어느 부분도 이 구조의 위쪽 또는 바깥쪽으로 돌출되지 않아야 한다.
 
-![운전석 개구부 측정도구와 운전석 내부 단면 측정도구](images/cockpit-templates.png){#fig-cockpit-templates width=79%}
+![운전석 개구부 측정도구와 운전석 내부 단면 측정도구](assets/images/cockpit-templates.png){#fig-cockpit-templates width=79%}
 
 ### 측정도구(95백분위 남성) {#section-95-percentile-template}
 
@@ -1461,7 +1461,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 - 메인 롤 후프 지지대가 후방으로 연장되는 경우 메인 롤 후프 상단에서 메인 롤 후프 지지대 하단까지 그은 직선에서 50 mm 이상 떨어져 있어야 한다.
 - 메인 롤 후프 지지대가 전방으로 연장되는 경우 메인 롤 후프 후면보다 더 뒤쪽에 위치하지 않아야 한다.
 
-![최소 헬멧 간격](images/helmet-clearance.png){#fig-helmet-clearance width=99%}
+![최소 헬멧 간격](assets/images/helmet-clearance.png){#fig-helmet-clearance width=99%}
 
 #### 조항 {#clause-template-circles}
 
@@ -1484,7 +1484,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 - 상부 300 mm 원은 헤드레스트에서 최대 25 mm까지 떨어뜨릴 수 있다.
 - > 상부 300 mm 원은 헤드레스트에서 25 mm 떨어진 위치에 둔다. [2028년 도입]
 
-![측정도구 배치](images/percy-placement.png){#fig-percy-placement width=88%}
+![측정도구 배치](assets/images/percy-placement.png){#fig-percy-placement width=88%}
 
 ### 측면 튜브 {#section-side-tubes}
 
@@ -1737,7 +1737,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 어깨벨트는 어깨 뒤쪽의 수평선을 기준으로 위로 10°, 아래로 20° 기울어진 두 직선 사이에 있어야 한다.
 
-![허리벨트 및 어깨벨트 장착](images/belt-mounting.png){#fig-belt-mounting width=94%}
+![허리벨트 및 어깨벨트 장착](assets/images/belt-mounting.png){#fig-belt-mounting width=94%}
 
 ### 다리사이벨트 장착 {#section-anti-submarine-belt-mounting}
 
@@ -1954,7 +1954,7 @@ BOTS는 푸시-풀, 푸시-로테이트 또는 플립 방식의 기계식 스위
 
 파손된 체인이나 벨트가 외부로 빠져나가는 것을 다른 부품이 막을 수 있다면 그 부품을 보호판의 연장으로 볼 수 있다. 구동계 보호판은 여러 개의 판을 연결하여 구성할 수 있다.
 
-![구동계 보호판의 끝부분](images/drive-guard-ends.png){#fig-drive-guard-ends width=99%}
+![구동계 보호판의 끝부분](assets/images/drive-guard-ends.png){#fig-drive-guard-ends width=99%}
 
 #### 조항 {#clause-motor-shields}
 
@@ -2011,11 +2011,11 @@ BOTS는 푸시-풀, 푸시-로테이트 또는 플립 방식의 기계식 스위
 
 차량은 휠이 직진 방향을 향한 상태에서 운전자 탑승 여부와 현가장치 설정에 관계없이 모든 제한을 충족해야 한다. 예시는 \ref{fig-aero}와 같다.
 
-![공력 장치의 최대 치수 및 배치](images/aero.png){#fig-aero width=100%}
+![공력 장치의 최대 치수 및 배치](assets/images/aero.png){#fig-aero width=100%}
 
 > 공력 장치의 허용 배치 공간에는 \ref{section-vehicle-configuration}의 제한도 적용한다. 예시는 \ref{fig-aero-2028}와 같다.
 >
-> ![2028년 공력 장치의 최대 치수 및 배치](images/aero-2028.png){#fig-aero-2028 width=92%}
+> ![2028년 공력 장치의 최대 치수 및 배치](assets/images/aero-2028.png){#fig-aero-2028 width=92%}
 >
 > [2028년 도입]
 
@@ -2600,7 +2600,7 @@ SCS는 다음에 영향을 미치는 모든 전기 신호를 의미한다.
   - SFI Specs 31.1/2005, 31.1/2010, 31.1/2015, 41.1/2005, 41.1/2010, 41.1/2015
   - FIA 8860-2004, FIA 8860-2010, FIA 8860-2018, FIA 8859-2015
 
-![풀 페이스 헬멧](images/helmet.png){#fig-helmet width=36%}
+![풀 페이스 헬멧](assets/images/helmet.png){#fig-helmet width=36%}
 
 **눈 보호 장비(헬멧 실드)**
 
@@ -2910,9 +2910,9 @@ BSE의 센서 신호 또는 스위치 신호는 아날로그 신호로 전송하
 
 리스트릭터의 원형 단면은 어떠한 방식으로도 이동하거나 변형될 수 없어야 한다. 따라서 리스트릭터는 배럴형 스로틀 바디 가동부의 일부가 아니어야 한다.
 
-![자연흡기 엔진의 흡기 구성](images/intake-na.png){#fig-intake-na width=54%}
+![자연흡기 엔진의 흡기 구성](assets/images/intake-na.png){#fig-intake-na width=54%}
 
-![터보차저 또는 슈퍼차저 엔진의 흡기 구성](images/intake-turbo.png){#fig-intake-turbo width=99%}
+![터보차저 또는 슈퍼차저 엔진의 흡기 구성](assets/images/intake-turbo.png){#fig-intake-turbo width=99%}
 
 ### 터보차저 및 슈퍼차저 {#section-turbochargers-and-superchargers}
 
@@ -3053,7 +3053,7 @@ HPI 및 DI 연료 시스템에는 다음 요구사항을 적용한다.
 - 연료 주입구 상단에는 연료량을 확인할 수 있도록 내연료성이 있는 투명한 사이트 튜브를 장착해야 하며, 사이트 튜브는 수직 방향 길이가 125 mm 이상이어야 한다. 사이트 튜브가 내연료성이 있음을 입증하는 자료를 검차 시 제출해야 한다.
 - > 연속 사용 정격 온도가 120 °C 이상인 재료로 제작해야 한다. [2028년 도입]
 
-![연료 주입관의 최소 요구사항](images/filler-neck.png){#fig-filler-neck width=64%}
+![연료 주입관의 최소 요구사항](assets/images/filler-neck.png){#fig-filler-neck width=64%}
 
 #### 조항 {#clause-sight-tube}
 
@@ -3125,7 +3125,7 @@ HPI 및 DI 연료 시스템에는 다음 요구사항을 적용한다.
 
 SDC는 점화장치, 연료 인젝터 및 모든 연료 펌프에 공급되는 모든 전력을 직접 제어해야 한다. SDC는 2개 이상의 기계식 릴레이를 통해 작동해야 하며, 연료 펌프용 릴레이 1개와 분사 및 점화용 릴레이 1개 이상이 있어야 한다. SDC의 예시 회로도는 \ref{fig-cf-sdc}과 같다.
 
-![내연기관포뮬러 SDC의 예시 회로도](images/cf-sdc.png){#fig-cf-sdc width=95%}
+![내연기관포뮬러 SDC의 예시 회로도](assets/images/cf-sdc.png){#fig-cf-sdc width=95%}
 
 #### 조항 {#clause-cv-sdc-components}
 
@@ -4097,7 +4097,7 @@ BMS는 노트북을 연결하는 등의 방법으로 \ref{clause-bms-measurement
 
 SDC는 \ref{section-accumulator-isolation-relays}의 AIR 및 \ref{section-precharge-circuit}의 초기 충전 회로를 구동하는 전력을 직접 전달해야 한다. SDC의 예시 회로도는 \ref{fig-ef-sdc}과 같다.
 
-![전기포뮬러 SDC의 예시 회로도](images/ef-sdc.png){#fig-ef-sdc width=100%}
+![전기포뮬러 SDC의 예시 회로도](assets/images/ef-sdc.png){#fig-ef-sdc width=100%}
 
 #### 조항 {#clause-sdc-components}
 

@@ -12,7 +12,8 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { parse, stringify } from "yaml";
 import { chipInk, chipLabels, chipOf, readChips } from "./lib/chips.ts";
 import { numberDocument } from "./lib/document-numbering.ts";
-import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
+import { imagePaths } from "./lib/images.ts";
+import { CONFIG, FONTS, ROOT, SOURCE } from "./lib/paths.ts";
 import { fetchTools } from "./fetch.ts";
 
 const BUILD = join(ROOT, ".build/pdf");
@@ -68,12 +69,15 @@ function metadata(front: Record<string, any>) {
 
 const { pandoc, typst } = await fetchTools();
 for (const font of ["Pretendard-Regular.ttf", "Pretendard-Medium.ttf", "Pretendard-Bold.ttf"])
-  if (!existsSync(join(FONTS, font))) throw new Error(`fonts/${font}이 없습니다`);
+  if (!existsSync(join(FONTS, font))) throw new Error(`assets/fonts/${font}이 없습니다`);
 
 rmSync(BUILD, { recursive: true, force: true });
 mkdirSync(BUILD, { recursive: true });
 copyFileSync(join(ROOT, SOURCE), join(BUILD, SOURCE));
-cpSync(join(ROOT, IMAGES), join(BUILD, IMAGES), { recursive: true });
+for (const path of imagePaths()) {
+  mkdirSync(dirname(join(BUILD, path)), { recursive: true });
+  copyFileSync(join(ROOT, path), join(BUILD, path));
+}
 cpSync(TYPST_DIR, ENGINE, { recursive: true });
 const source = readFileSync(join(BUILD, SOURCE), "utf8");
 const front = FRONT.exec(source);
