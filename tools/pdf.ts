@@ -1,25 +1,24 @@
 import { spawnSync } from "node:child_process";
-import {
-  copyFileSync,
-  cpSync,
-  existsSync,
-  mkdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
+import { parseArgs } from "node:util";
 import { parse, stringify } from "yaml";
 import { chipInk, chipLabels, chipOf, readChips } from "./lib/chips.ts";
 import { numberDocument } from "./lib/document-numbering.ts";
 import { imagePaths } from "./lib/images.ts";
+import { buildTree } from "./lib/build-tree.ts";
 import { CONFIG, FONTS, ROOT, SOURCE } from "./lib/paths.ts";
 import { fetchTools } from "./fetch.ts";
 
-const BUILD = join(ROOT, ".build/pdf");
+const { values, positionals } = parseArgs({
+  // For npm run serve: no fresh folder and no typst compile, which typst watch does.
+  options: { dev: { type: "boolean", default: false } },
+  allowPositionals: true,
+});
+const BUILD = join(ROOT, values.dev ? ".build/dev/pdf" : ".build/pdf");
 const ENGINE = join(BUILD, ".engine");
 const TYPST_DIR = join(ROOT, "tools/typst");
-const output = resolve(process.argv[2] || join(ROOT, "output/rules.pdf"));
+const output = resolve(positionals[0] || join(ROOT, "output/rules.pdf"));
 
 function run(command: string, args: string[], cwd: string) {
   const result = spawnSync(command, args, { cwd, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -71,24 +70,23 @@ const { pandoc, typst } = await fetchTools();
 for (const font of ["Pretendard-Regular.ttf", "Pretendard-Medium.ttf", "Pretendard-Bold.ttf"])
   if (!existsSync(join(FONTS, font))) throw new Error(`assets/fonts/${font}이 없습니다`);
 
-rmSync(BUILD, { recursive: true, force: true });
-mkdirSync(BUILD, { recursive: true });
-copyFileSync(join(ROOT, SOURCE), join(BUILD, SOURCE));
-for (const path of imagePaths()) {
-  mkdirSync(dirname(join(BUILD, path)), { recursive: true });
-  copyFileSync(join(ROOT, path), join(BUILD, path));
-}
-cpSync(TYPST_DIR, ENGINE, { recursive: true });
-const source = readFileSync(join(BUILD, SOURCE), "utf8");
+if (!values.dev) rmSync(BUILD, { recursive: true, force: true });
+const { put, prune } = buildTree(BUILD);
+const source = readFileSync(join(ROOT, SOURCE), "utf8");
+put(SOURCE, source);
+for (const path of imagePaths()) put(path, readFileSync(join(ROOT, path)));
+for (const path of readdirSync(TYPST_DIR, { recursive: true, encoding: "utf8" }))
+  if (statSync(join(TYPST_DIR, path)).isFile())
+    put(join(".engine", path), readFileSync(join(TYPST_DIR, path)));
 const front = FRONT.exec(source);
-writeFileSync(
-  join(ENGINE, "document-numbering.json"),
+put(
+  ".engine/document-numbering.json",
   JSON.stringify(numberDocument(source, parse(readFileSync(join(CONFIG, "numbering.yml"), "utf8")))),
 );
 const chips = readChips();
 const ink = chipInk();
-writeFileSync(
-  join(ENGINE, "chips.json"),
+put(
+  ".engine/chips.json",
   JSON.stringify(
     Object.fromEntries(
       [...chipLabels(source)].map((label) => {
@@ -99,17 +97,22 @@ writeFileSync(
   ),
 );
 const template = join(ENGINE, "template");
-mkdirSync(template);
-copyFileSync(join(TYPST_DIR, "template.typ"), join(template, "template.typ"));
-copyFileSync(join(CONFIG, "pdf-style.typ"), join(template, "typst-template.typ"));
-copyFileSync(join(CONFIG, "pdf-settings.typ"), join(template, "typst-show.typ"));
-writeFileSync(join(ENGINE, "metadata.yml"), stringify(metadata((front && parse(front[1])) || {})));
-writeFileSync(join(ENGINE, "input.md"), front ? source.slice(front[0].length) : source);
+put(".engine/template/template.typ", readFileSync(join(TYPST_DIR, "template.typ")));
+put(".engine/template/typst-template.typ", readFileSync(join(CONFIG, "pdf-style.typ")));
+put(".engine/template/typst-show.typ", readFileSync(join(CONFIG, "pdf-settings.typ")));
+put(".engine/metadata.yml", stringify(metadata((front && parse(front[1])) || {})));
+put(".engine/input.md", front ? source.slice(front[0].length) : source);
 const main = join(BUILD, SOURCE.replace(/\.md$/, ".typ"));
+// pandoc writes beside main, and main is put only when it changed, so typst watch recompiles only then.
+const converted = join(ENGINE, "converted.typ");
 // @ stays text: no citations.
 run(pandoc, [join(ENGINE, "input.md"), "-f", "markdown-citations", "-t", "typst", "-s",
   "--template", join(template, "template.typ"), "--wrap=none", "--syntax-highlighting=none",
-  "--metadata-file", join(ENGINE, "metadata.yml"), "-L", join(ENGINE, "filter.lua"), "-o", main], BUILD);
-mkdirSync(dirname(output), { recursive: true });
-run(typst, ["compile", "--root", BUILD, "--ignore-system-fonts", "--font-path", FONTS, main, output], ROOT);
-console.log(relative(process.cwd(), output) || output);
+  "--metadata-file", join(ENGINE, "metadata.yml"), "-L", join(ENGINE, "filter.lua"), "-o", converted], BUILD);
+put(relative(BUILD, main), readFileSync(converted));
+if (values.dev) prune([relative(BUILD, converted)]);
+else {
+  mkdirSync(dirname(output), { recursive: true });
+  run(typst, ["compile", "--root", BUILD, "--ignore-system-fonts", "--font-path", FONTS, main, output], ROOT);
+  console.log(relative(process.cwd(), output) || output);
+}

@@ -20,6 +20,6 @@ git clone https://github.com/luftaquila/fsk-rules.git
 cd fsk-rules
 npm ci
 npm run build   # web document in output, with output/rules.pdf
-npm run serve   # web document at http://localhost:8000
+npm run serve   # live preview of the web document and PDF at http://localhost:8000
 npm run clean   # remove .build and output
 ```
