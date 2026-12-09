@@ -4,6 +4,7 @@ import { basename, dirname, join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { parse, stringify } from "yaml";
 import { chipInk, chipLabels, chipOf, readChips } from "./lib/chips.ts";
+import { documentDate } from "./lib/document-date.ts";
 import { numberDocument } from "./lib/document-numbering.ts";
 import { imagePaths } from "./lib/images.ts";
 import { buildTree } from "./lib/build-tree.ts";
@@ -32,34 +33,12 @@ const FRONT = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
 const PDF_SETTINGS = ["title", "year", "subtitle", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
 const WEB_SETTINGS = ["split-level"];
 
-function formatDate(day: Date, style: string) {
-  const y = day.getUTCFullYear(), m = day.getUTCMonth() + 1, d = day.getUTCDate();
-  const weekday = "월화수목금토일"[(day.getUTCDay() + 6) % 7];
-  return ({
-    full: `${y}년 ${m}월 ${d}일 ${weekday}요일`,
-    long: `${y}년 ${m}월 ${d}일`,
-    medium: `${y}. ${m}. ${d}.`,
-    short: `${String(y % 100).padStart(2, "0")}. ${m}. ${d}.`,
-  } as Record<string, string>)[style];
-}
-
 function metadata(front: Record<string, any>) {
   for (const k of Object.keys(front).filter((k) => ![...PDF_SETTINGS, ...WEB_SETTINGS].includes(k)).sort())
     console.warn(`WARNING: Setting ${k} is not used`);
   const data: Record<string, any> = {};
   for (const k of PDF_SETTINGS) if (k in front && k !== "date-format") data[k] = front[k];
-  let date: unknown = data.date;
-  if (typeof date === "string" && ["today", "now", "last-modified"].includes(date.trim()))
-    date = new Date(new Date().toISOString().slice(0, 10));
-  if (typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date.trim())) date = new Date(date.trim());
-  const style = front["date-format"];
-  if (date instanceof Date) {
-    if (["full", "long", "medium", "short"].includes(style)) data.date = formatDate(date, style);
-    else {
-      if (style) console.warn(`WARNING: date-format ${style} is not supported; the date is written as ${date.toISOString().slice(0, 10)}`);
-      data.date = date.toISOString().slice(0, 10);
-    }
-  }
+  if ("date" in data) data.date = documentDate(data.date, front["date-format"]);
   data["toc-depth"] ??= 3;
   data["toc-title"] ??= "목차";
   return data;
