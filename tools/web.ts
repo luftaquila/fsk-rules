@@ -219,10 +219,8 @@ put(
     popoverCss(base),
 );
 
-if (values.dev) {
-  // The dev server keeps its cache there, and npm run serve has typst write the PDF there.
-  prune([".vitepress/cache", "public/rules.pdf"]);
-} else {
+if (values.dev) prune();
+else {
   rmSync(dist, { recursive: true, force: true });
   execFileSync(
     process.execPath,
