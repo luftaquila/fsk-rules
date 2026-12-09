@@ -9,7 +9,7 @@ toc-depth: 3
 split-level: 2
 ---
 
-# A FSK 운영 규정 {#part-a}
+# A 운영 규정 {#part-a}
 
 ## 대회 개요 {#section-competition-overview}
 
@@ -613,7 +613,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 #### 조항 {#clause-primary-structure}
 
-주요 구조는 다음 구성품으로 이루어진다.
+주요 구조는 다음 부품으로 이루어진다.
 
 - 메인 롤 후프
 - 전방 롤 후프
@@ -622,7 +622,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 - 침입 방지판(AIP)
 - 전방 벌크헤드
 - 전방 벌크헤드 지지부
-- 운전자 구속 시스템에서 위 구성품으로 하중을 전달하는 모든 섀시 부재, 가이드 및 지지부
+- 운전자 구속 시스템에서 위 부품으로 하중을 전달하는 모든 섀시 부재, 가이드 및 지지부
 
 #### 조항 {#clause-roll-hoops}
 
@@ -643,7 +643,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 - 주요 구조, 그리고 주요 구조에 고정되며 \ref{section-minimum-material-requirements}의 최소 사양 또는 동등 요건을 충족하는 추가 구조물
 - 메인 롤 후프 상단에서 전방 롤 후프 상단까지의 평면
 - 메인 롤 후프 상단에서 \ref{section-minimum-material-requirements} 또는 동등 요건에 따른 최후방 구조물까지의 평면
-- \ref{section-minimum-material-requirements}의 구조에서 현가장치 또는 기타 구성품을 수용하기 위한 구간 등 오목한 구간을 덮는 추가 평면
+- \ref{section-minimum-material-requirements}의 구조에서 현가장치 또는 기타 부품을 수용하기 위한 구간 등 오목한 구간을 덮는 추가 평면
 
 예시는 \ref{fig-rollover-envelope}와 같다.
 
@@ -935,7 +935,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 접착 조인트를 사용하고 그 조인트가 규정의 적용을 받는 경우, 접착제의 모든 공칭값과 시험값은 50% 낮추어 적용해야 한다. 주요 구조의 접착 조인트는 SEF에 문서화해야 한다.
 
-### 중요 구성품 장착 {#section-critical-component-mounting}
+### 중요 부품 장착 {#section-critical-component-mounting}
 
 #### 조항 {#clause-tsac-mounting-accelerations}
 
@@ -1003,7 +1003,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 #### 조항 {#clause-sandwich-core-mounting}
 
-\ref{clause-critical-fastener}에서 정의한 중요 체결구를 사용하여 샌드위치 구조에 구성품을 장착하는 경우 샌드위치 코어가 영구 변형되지 않아야 한다.
+\ref{clause-critical-fastener}에서 정의한 중요 체결구를 사용하여 샌드위치 구조에 부품을 장착하는 경우 샌드위치 코어가 영구 변형되지 않아야 한다.
 
 #### 조항 {#clause-backing-plate-support}
 
@@ -1251,16 +1251,16 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 
 #### 조항 {#clause-other-impact-structures}
 
-> \ref{clause-low-intake-protection}, \ref{clause-low-ts-protection} 및 \ref{clause-tsac-impact-protection}의 기타 충격 구조는 전체가 노드 간 삼각구조를 이루어야 하며, 보호 대상 구성품의 각 측면 및 후방에 \ref{section-minimum-material-requirements}의 강관을 3개 이상 사용해 구성해야 한다.
+> \ref{clause-low-intake-protection}, \ref{clause-low-ts-protection} 및 \ref{clause-tsac-impact-protection}의 기타 충격 구조는 전체가 노드 간 삼각구조를 이루어야 하며, 보호 대상 부품의 각 측면 및 후방에 \ref{section-minimum-material-requirements}의 강관을 3개 이상 사용해 구성해야 한다.
 >
-> - 구성품이 롤 후프에서 측면 바깥쪽으로 돌출되는 경우 구성품의 전방도 보호해야 한다.
+> - 부품이 롤 후프에서 측면 바깥쪽으로 돌출되는 경우 부품의 전방도 보호해야 한다.
 > - 상부 부재는 전방 롤 후프와 메인 롤 후프 사이 섀시 내부 최저점에서 위로 320 mm 이내에 있어야 한다.
 >
 > [2028년 도입]
 
 #### 조항 {#clause-rearmost-impact-clearance}
 
-> TSAC, 모터 또는 그 장착부의 모든 부분은 최후방 충격 구조에서 25 mm 이상 떨어져 있어야 하며, TSAC는 최후방 충격 구조에 직접 부착할 수 없다. TSAC와 모터는 \ref{clause-side-impact-tubes}과 \ref{clause-other-impact-structures}의 충격 구조에서 12.5 mm 이상 떨어져 있어야 하며, 장착부 등을 이 충격 구조와 섀시 바닥에 국부적으로 부착하는 것은 허용한다. 유연한 케이블과 호스, 그리고 냉각 덕트와 같이 TSAC에 속하지 않고 충돌 시 찌그러질 수 있는 비구조 구성품에는 이 조항을 적용하지 않는다. [2028년 도입]
+> TSAC, 모터 또는 그 장착부의 모든 부분은 최후방 충격 구조에서 25 mm 이상 떨어져 있어야 하며, TSAC는 최후방 충격 구조에 직접 부착할 수 없다. TSAC와 모터는 \ref{clause-side-impact-tubes}과 \ref{clause-other-impact-structures}의 충격 구조에서 12.5 mm 이상 떨어져 있어야 하며, 장착부 등을 이 충격 구조와 섀시 바닥에 국부적으로 부착하는 것은 허용한다. 유연한 케이블과 호스, 그리고 냉각 덕트와 같이 TSAC에 속하지 않고 충돌 시 찌그러질 수 있는 비구조 부품에는 이 조항을 적용하지 않는다. [2028년 도입]
 
 #### 조항 {#clause-composite-impact-structure}
 
@@ -1366,7 +1366,7 @@ IA는 다음을 충족해야 한다.
 
 설계 의도와 다른 변형이 생긴 IA는 사용할 수 없다.
 
-### 충격 흡수장치 데이터 요구사항 {#section-impact-attenuator-data}
+### 충격 흡수장치 데이터 {#section-impact-attenuator-data}
 
 #### 조항 {#clause-impact-attenuator-evidence}
 
@@ -1374,7 +1374,7 @@ IA는 다음을 충족해야 한다.
 
 > 모든 팀은 대회 홈페이지에서 제공하는 IA 데이터 양식을 사용하여 IA 데이터 보고서를 제출해야 한다. [2028년 도입]
 
-### 충격 흡수장치 시험 요구사항 {#section-impact-attenuator-test}
+### 충격 흡수장치 시험 {#section-impact-attenuator-test}
 
 #### 조항 {#clause-impact-attenuator-deceleration}
 
@@ -1452,7 +1452,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 ![운전석 개구부 측정도구와 운전석 내부 단면 측정도구](assets/images/cockpit-templates.png){#fig-cockpit-templates width=79%}
 
-### 측정도구(95백분위 남성) {#section-95-percentile-template}
+### 95백분위 남성 측정도구 {#section-95-percentile-template}
 
 #### 조항 {#clause-helmet-clearance}
 
@@ -1580,11 +1580,11 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 - 동력장치
 - 윤활장치
 - 냉각장치
-- 연료 공급 시스템의 모든 구성품
+- 연료 공급 시스템의 모든 부품
 - 유압유. 단, 제동장치와 댐퍼에 사용하는 유압유는 제외
 - 가연성 액체
 - LV 배터리
-- \ref{clause-tractive-system}의 모든 TS 구성품
+- \ref{clause-tractive-system}의 모든 TS 부품
 
 #### 조항 {#clause-firewall-coverage}
 
@@ -1642,7 +1642,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 ## 운전자 구속 시스템 {#section-driver-restraint-system}
 
-### 안전벨트 형식과 운전 자세 {#section-restraint-definitions}
+### 안전벨트 형식 및 운전 자세 {#section-restraint-definitions}
 
 #### 조항 {#clause-six-point-harness}
 
@@ -1658,7 +1658,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 리클라인 운전 자세는 시트 등받이가 수직에서 30°를 초과하여 기울어진 자세를 의미한다. 등받이 각도는 \ref{section-95-percentile-template}에 정의되고 \ref{clause-template-placement}에 따라 배치된 95백분위 남성 측정도구에서 직경 200 mm인 두 원을 잇는 선을 따라 측정한다.
 
-### 벨트 {#section-belts-general}
+### 안전벨트 {#section-belts-general}
 
 #### 조항 {#clause-harness-specification}
 
@@ -1716,7 +1716,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 직립 운전 자세에서 시트 바닥의 허리벨트 중심선은 \ref{fig-belt-mounting}와 같이 시트 등받이와 바닥의 접합점보다 전방 0~76 mm 사이에 위치하는 것을 권장한다. 리클라인 운전 자세에서는 접합점보다 뒤쪽에 위치할 수도 있다.
 
-### 어깨벨트 {#section-shoulder-belts}
+### 어깨벨트 장착 {#section-shoulder-belts}
 
 #### 조항 {#clause-shoulder-belt-mounting}
 
@@ -1780,7 +1780,7 @@ IA는 총중량이 3,000 N인 차량 전방에 장착한 상태에서 단단한 
 
 #### 조항 {#clause-leg-protection-covers}
 
-전방 롤 후프와, 페달에서 뒤쪽으로 100 mm 떨어진 수직 평면 사이의 운전석 내부에 있는 현가장치 및 조향장치의 모든 움직이는 구성품과 그 밖의 날카로운 가장자리는 구멍이 없는 재료로 차폐해야 한다.
+전방 롤 후프와, 페달에서 뒤쪽으로 100 mm 떨어진 수직 평면 사이의 운전석 내부에 있는 현가장치 및 조향장치의 모든 움직이는 부품과 그 밖의 날카로운 가장자리는 구멍이 없는 재료로 차폐해야 한다.
 
 ## 제동장치 {#section-brakes}
 
@@ -1967,7 +1967,7 @@ BOTS는 푸시-풀, 푸시-로테이트 또는 플립 방식의 기계식 스위
 
 ## 공력 장치 {#section-aerodynamic-devices}
 
-### 공력 장치의 정의 {#section-aero-definitions}
+### 정의 {#section-aero-definitions}
 
 #### 조항 {#clause-aerodynamic-device}
 
@@ -2065,7 +2065,7 @@ CGS 또는 HPHS의 모든 부품과 그 장착부는 \ref{clause-rollover-protec
 
 차폐물은 두께 1 mm 이상의 강철 또는 알루미늄이어야 한다.
 
-### 압축가스 시스템 {#section-compressed-gas-systems}
+### 압축가스 시스템(CGS) {#section-compressed-gas-systems}
 
 #### 조항 {#clause-permitted-gases}
 
@@ -2163,7 +2163,7 @@ CGS 또는 HPHS의 모든 부품과 그 장착부는 \ref{clause-rollover-protec
 
 피스류는 체결구로 사용할 수 없다.
 
-## 전기 구성품 {#section-electrical-components}
+## 전기 부품 {#section-electrical-components}
 
 ### 저전압 시스템(LVS) {#section-lvs}
 
@@ -2484,25 +2484,25 @@ SCS는 다음에 영향을 미치는 모든 전기 신호를 의미한다.
 
 공기를 이동시키도록 설계된 모든 능동 장치의 정격 출력 합계는 500 W 이하이어야 한다. 이 제한에는 냉각 팬도 포함되지만 \ref{section-turbochargers-and-superchargers}에는 적용하지 않는다.
 
-### 센서, 카메라 및 전기 구성품 장착 {#section-sensor-camera-mounting}
+### 센서, 카메라 및 전기 부품 장착 {#section-sensor-camera-mounting}
 
 #### 조항 {#clause-secure-sensor-mounting}
 
-모든 센서, 카메라 및 구성품은 견고하게 장착해야 한다.
+모든 센서, 카메라 및 부품은 견고하게 장착해야 한다.
 
 #### 조항 {#clause-no-helmet-contact}
 
-센서, 카메라 및 구성품은 어떠한 상황에서도 운전자 헬멧과 접촉하지 않아야 한다.
+센서, 카메라 및 부품은 어떠한 상황에서도 운전자 헬멧과 접촉하지 않아야 한다.
 
 #### 조항 {#clause-sensor-location}
 
-모든 센서, 카메라 및 구성품은 하우징, 장착부 및 커버를 포함하여 \ref{clause-surface-envelope}에 정의된 표면 영역 내부 또는 \ref{section-aero-restrictions}에서 정한 공간 범위 안에 위치해야 한다.
+모든 센서, 카메라 및 부품은 하우징, 장착부 및 커버를 포함하여 \ref{clause-surface-envelope}에 정의된 표면 영역 내부 또는 \ref{section-aero-restrictions}에서 정한 공간 범위 안에 위치해야 한다.
 
 #### 조항 {#clause-passive-antennas}
 
 증폭기와 같은 능동 전자부품을 포함하지 않고 가장 긴 변이 100 mm 미만인 수동 안테나는 \ref{clause-sensor-location}의 배치 제한에도 불구하고 \ref{clause-surface-envelope}에 정의된 표면 영역 밖으로 돌출될 수 있다. 단, 안테나 장착부는 돌출되지 않아야 한다.
 
-### 법규 요건 {#section-legal-and-work-safety}
+### 법규 요구사항 {#section-legal-and-work-safety}
 
 #### 조항 {#clause-sensor-legal-requirements}
 
@@ -2788,8 +2788,8 @@ ETC를 사용하는 팀은 ETC 시스템 보고서를 제출하여 사전 검토
 
 - ETC를 사용하려는 목적 또는 사용해야 하는 이유
 - ETC 시스템의 구성과 작동 방법
-- 구성품의 잠재적 고장에 대한 대처 방법
-- 구성품 고장에 대한 감지 방법과 작동 방법
+- 부품의 잠재적 고장에 대한 대처 방법
+- 부품 고장에 대한 감지 방법과 작동 방법
 
 별도로 공지된 보고서 제출 기한 내에 제출하지 않거나 사용 목적 또는 사유가 타당하지 않은 경우 조직위원회는 사용을 허가하지 않을 수 있다.
 
@@ -2867,7 +2867,7 @@ ETC 규정을 준수하지 않는 상용 ETC 시스템은 대회 전에 승인�
 
 #### 조항 {#clause-brake-system-encoder}
 
-차량에는 브레이크 페달의 위치나 브레이크 압력을 측정하는 센서 또는 스위치인 브레이크 시스템 인코더(BSE)를 장착해야 한다.
+차량에는 브레이크 페달의 위치나 브레이크 압력을 측정하는 센서 또는 스위치인 제동 시스템 인코더(BSE)를 장착해야 한다.
 
 검차에서 BSE를 확인할 수 있도록 다음 중 하나를 갖추어야 한다.
 
@@ -2933,7 +2933,7 @@ BSE의 센서 신호 또는 스위치 신호는 아날로그 신호로 전송하
 
 > 스로틀 바디와 리스트릭터 사이 흡기 러너 시스템의 최대 허용 내경은 60 mm이며, 비원형인 경우 최대 허용 단면적은 2,827 mm²이다. [2028년 도입]
 
-### 크랭크케이스 및 엔진 윤활 벤팅 {#section-crankcase-venting}
+### 크랭크케이스 및 엔진 윤활 벤트 {#section-crankcase-venting}
 
 #### 조항 {#clause-crankcase-vent-upstream}
 
@@ -2959,7 +2959,7 @@ BSE의 센서 신호 또는 스위치 신호는 아날로그 신호로 전송하
 
 연료 온도는 어떠한 이유로도 변경할 수 없다.
 
-### 연료 시스템 위치 요구사항 {#section-fuel-system-location}
+### 연료 시스템 위치 {#section-fuel-system-location}
 
 #### 조항 {#clause-fuel-tank-within-envelope}
 
@@ -3022,7 +3022,7 @@ BSE의 센서 신호 또는 스위치 신호는 아날로그 신호로 전송하
 
 연료 라인은 차량에 확실히 고정해야 한다. 모든 연료 라인은 운전석을 통과하지 않아야 하며, 어떤 충돌이나 파손으로부터도 보호되어야 한다.
 
-### 연료 분사 시스템 요구사항 {#section-fuel-injection}
+### 연료 분사 시스템 {#section-fuel-injection}
 
 #### 조항 {#clause-low-pressure-injection}
 
@@ -3076,7 +3076,7 @@ HPI 및 DI 연료 시스템에는 다음 요구사항을 적용한다.
 
 연료 주입관에는 심한 진동이나 차량 전복 시 발생할 수 있는 높은 압력을 견딜 수 있는 연료 캡이 있어야 한다.
 
-### 탱크 급유 요구사항 {#section-tank-filling}
+### 탱크 급유 {#section-tank-filling}
 
 #### 조항 {#clause-tank-full-fill}
 
@@ -3098,7 +3098,7 @@ HPI 및 DI 연료 시스템에는 다음 요구사항을 적용한다.
 
 ## 배기 시스템 및 소음 제어 {#section-exhaust-and-noise}
 
-### 배기 시스템 일반 {#section-exhaust-general}
+### 배기 시스템 {#section-exhaust-general}
 
 #### 조항 {#clause-exhaust-outlet-direction}
 
@@ -3120,7 +3120,7 @@ HPI 및 DI 연료 시스템에는 다음 요구사항을 적용한다.
 
 ## 차단 시스템 {#section-cv-shutdown-system}
 
-### 차단 회로 {#section-cv-shutdown-circuit}
+### 차단 회로(SDC) {#section-cv-shutdown-circuit}
 
 #### 조항 {#clause-cv-sdc-power-control}
 
@@ -3142,7 +3142,7 @@ SDC를 구성하는 모든 회로는 전원이 차단되거나 연결이 분리�
 
 ## 하이브리드 시스템 {#section-hybrid-system}
 
-### 하이브리드 시스템 일반 {#section-hybrid-general}
+### 일반 요구사항 {#section-hybrid-general}
 
 #### 조항 {#clause-hybrid-system-definition}
 
@@ -3184,7 +3184,7 @@ SDC를 구성하는 모든 회로는 전원이 차단되거나 연결이 분리�
 
 > 하이브리드 시스템은 내연기관이 작동 중이거나 시동 중일 때만 활성화할 수 있다. [2028년 도입]
 
-### 하이브리드 저장 컨테이너 {#section-hybrid-storage-container}
+### 하이브리드 저장 컨테이너(HSC) {#section-hybrid-storage-container}
 
 #### 조항 {#clause-hsc-mounting}
 
@@ -3230,7 +3230,7 @@ SDC를 구성하는 모든 회로는 전원이 차단되거나 연결이 분리�
 
 ## 정의 {#section-ef-definitions}
 
-### 구동 시스템 {#section-ts-definitions}
+### 구동 시스템 정의 {#section-ts-definitions}
 
 #### 조항 {#clause-tractive-system}
 
@@ -3240,7 +3240,7 @@ SDC를 구성하는 모든 회로는 전원이 차단되거나 연결이 분리�
 
 TS 인클로저는 TS의 부품을 포함하는 모든 하우징 또는 인클로저를 의미한다.
 
-### 전기 {#section-ef-electrical-definitions}
+### 전기 정의 {#section-ef-electrical-definitions}
 
 #### 조항 {#clause-galvanic-isolation}
 
@@ -3354,7 +3354,7 @@ TS에 속하는 모든 과전류 보호장치는 프로그래밍 가능한 논�
 
 \ref{clause-high-current-path}에 정의된 TS 고전류 경로 중 TS 축전지를 통과하는 경로는 퓨즈로 보호해야 한다.
 
-## 구동 시스템 {#section-tractive-system}
+## 구동 시스템(TS) {#section-tractive-system}
 
 ### 일반 요구사항 {#section-ts-general}
 
@@ -3760,7 +3760,7 @@ RTDS는 쉽게 인식할 수 있어야 하며 차량의 실제 주행음과 구�
 
 RTDS가 발생한 후에는 SDC가 개방되었다가 다시 닫히기 전까지 RTDS가 다시 발생하지 않아야 한다.
 
-## 구동 시스템 에너지 저장장치 {#section-accumulator}
+## 구동 시스템 축전지 {#section-accumulator}
 
 ### 정의 {#section-accumulator-definitions}
 
@@ -3798,7 +3798,7 @@ TS 에너지를 저장하는 모든 셀은 TSAC 안에 들어 있어야 한다.
 
 용융염 전지와 열전지를 제외한 모든 유형의 전지를 허용한다. 단, 연료전지는 사용할 수 없다.
 
-### 구동 시스템 에너지 저장장치의 일반 요구사항 {#section-accumulator-general}
+### 일반 요구사항 {#section-accumulator-general}
 
 #### 조항 {#clause-removable-tsac}
 
@@ -3822,7 +3822,7 @@ $$\text{최대 에너지(J)} = \text{셀 최대 전압(V)} \times \text{셀 정�
 
 TSAC에는 팀 이름, 충전에 걸리는 시간, ESO의 전화번호를 표시해야 한다.
 
-### 구동 시스템 에너지 저장장치의 전기 구성 {#section-accumulator-electrical-configuration}
+### 구동 시스템 축전지의 전기 구성 {#section-accumulator-electrical-configuration}
 
 #### 조항 {#clause-tsac-fuse-and-airs}
 
@@ -3842,14 +3842,14 @@ TSAC에는 팀 이름, 충전에 걸리는 시간, ESO의 전화번호를 표시
 
 #### 조항 {#clause-lvs-parts-in-tsac}
 
-TSAC 내부에는 다음을 제외한 어떠한 LVS 구성품도 배치할 수 없다.
+TSAC 내부에는 다음을 제외한 어떠한 LVS 부품도 배치할 수 없다.
 
 - AIR
 - 초기 충전 회로 및 방전 회로
 - TS DC/DC 컨버터
 - BMS
 - IMD
-- TSAL 구성품
+- TSAL 부품
 - 냉각용 팬
 
 TSAC 내부에 있는 모든 LV 배선의 갈바닉 절연에 관한 내용을 ESF에 포함해야 한다.
@@ -3879,7 +3879,7 @@ TS 축전지 세그먼트는 커넥터로 전기적으로 연결하고 분리할
 
 TSAC 내부의 각 세그먼트 사이와 세그먼트 위쪽은 정비 중 실수로 부품이나 공구가 떨어졌을 때 생길 수 있는 사고를 막기 위해 \ref{clause-flame-resistant-material}을 만족하는 견고한 난연성 절연 재료로 전기적으로 절연해야 한다. 이 경우 공기는 절연 재료로 인정하지 않는다.
 
-### 구동 시스템 에너지 저장장치의 기계 구성 {#section-accumulator-mechanical-configuration}
+### 구동 시스템 축전지의 기계 구성 {#section-accumulator-mechanical-configuration}
 
 #### 조항 {#clause-tsac-location}
 
@@ -4090,7 +4090,7 @@ BMS 신호는 \ref{section-scs}의 SCS에 해당한다.
 
 BMS는 노트북을 연결하는 등의 방법으로 \ref{clause-bms-measurements}의 모든 측정값을 언제든지 한 화면에 동시에 표시하여 읽을 수 있어야 한다.
 
-## 차단 회로 및 시스템 {#section-ef-shutdown}
+## 차단 시스템 {#section-ef-shutdown}
 
 ### 차단 회로(SDC) {#section-sdc}
 
@@ -4196,7 +4196,7 @@ IMD 표시등은 IMD가 작동하여 켜졌을 때 리셋될 때까지 점등 �
 
 ## 충전기 {#section-chargers}
 
-### 충전기 일반 요구사항 {#section-charger-general}
+### 일반 요구사항 {#section-charger-general}
 
 #### 조항 {#clause-inspected-chargers}
 
@@ -4263,7 +4263,7 @@ BMS 또는 IMD가 충전 SDC를 개방한 경우, TS는 수동으로 리셋할 �
 
 ## TSAC 핸드카트 {#section-tsac-handcart}
 
-### TSAC 핸드카트 {#section-tsac-handcart-requirements}
+### 요구사항 {#section-tsac-handcart-requirements}
 
 #### 조항 {#clause-handcart-required}
 
@@ -4314,7 +4314,7 @@ TSAC는 핸드카트에 장착된 후 핸드카트를 정상적으로 사용할 
 
 ## 전기 시스템 보고서(ESF) {#section-esf}
 
-### 전기 시스템 보고서 {#section-esf-requirements}
+### 요구사항 {#section-esf-requirements}
 
 #### 조항 {#clause-esf-submission}
 
@@ -4332,7 +4332,7 @@ TSAC는 핸드카트에 장착된 후 핸드카트를 정상적으로 사용할 
 | ASES | Accumulator Structural Equivalency Spreadsheet | 축전지 구조 동등성 스프레드시트 |
 | BMS | Battery Management System | 축전지 관리 시스템 |
 | BOTS | Brake Over-Travel Switch | 제동장치 미작동 감지장치 |
-| BSE | Brake System Encoder | 브레이크 시스템 인코더 |
+| BSE | Brake System Encoder | 제동 시스템 인코더 |
 | BSPD | Brake System Plausibility Device | 제동 시스템 타당성 장치 |
 | CF | C-Formula | 내연기관포뮬러 |
 | CFRP | Carbon Fiber Reinforced Plastic | 탄소섬유 강화 플라스틱 |
