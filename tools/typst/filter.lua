@@ -45,6 +45,42 @@ local latex = {
   end,
 }
 
+-- Script=Hangul, the \p{Hangul} of the rule in pdf-style.typ that boxes each word with Hangul in it.
+local HANGUL = {
+  { 0x1100, 0x11FF }, { 0x302E, 0x302F }, { 0x3131, 0x318E }, { 0x3200, 0x321E }, { 0x3260, 0x327E },
+  { 0xA960, 0xA97C }, { 0xAC00, 0xD7A3 }, { 0xD7B0, 0xD7C6 }, { 0xD7CB, 0xD7FB }, { 0xFFA0, 0xFFBE },
+  { 0xFFC2, 0xFFC7 }, { 0xFFCA, 0xFFCF }, { 0xFFD2, 0xFFD7 }, { 0xFFDA, 0xFFDC },
+}
+
+local function hangul(s)
+  for _, c in utf8.codes(s) do
+    for _, r in ipairs(HANGUL) do
+      if c >= r[1] and c <= r[2] then return true end
+    end
+  end
+  return false
+end
+
+local spaces = { Space = true, SoftBreak = true, LineBreak = true }
+
+-- Typst may break where an element meets a word with Hangul in it, as in 그림 3과, T 11.8.2.c에 or 요건(그림 3)을;
+-- a word joiner holds them. Runs before the tables below, which write uncaptioned tables out.
+local words = {
+  Inlines = function(inlines)
+    local out, changed = {}, false
+    for i, el in ipairs(inlines) do
+      local prev = inlines[i - 1]
+      if prev and not spaces[prev.t] and not spaces[el.t] and (prev.t ~= 'Str' or el.t ~= 'Str')
+        and ((el.t == 'Str' and hangul(el.text)) or (prev.t == 'Str' and hangul(prev.text))) then
+        out[#out + 1] = pandoc.RawInline('typst', '#sym.wj;')
+        changed = true
+      end
+      out[#out + 1] = el
+    end
+    if changed then return out end
+  end,
+}
+
 -- Runs after the LaTeX above, which a table's cells may hold.
 local tables = {
   Table = function(tbl)
@@ -57,4 +93,4 @@ local tables = {
   end,
 }
 
-return { latex, tables }
+return { latex, words, tables }
