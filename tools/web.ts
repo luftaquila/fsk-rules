@@ -33,7 +33,7 @@ const numbering = parse(read("numbering.yml") || "{}");
 const file = { path: SOURCE, source: readFileSync(join(ROOT, SOURCE), "utf8") };
 const front =
   parse(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(file.source)?.[1] ?? "") ?? {};
-const withYear = (name: string) => (front.year == null ? name : `${name} ${front.year}`);
+const withYear = (name: string) => (front.year == null ? name : `${front.year} ${name}`);
 if (!front.title) throw new Error(`${SOURCE}의 머리말에 title이 없습니다`);
 const title = withYear(String(front.title));
 const escape = (s: string) =>
