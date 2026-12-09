@@ -1,8 +1,5 @@
-// Keep Hangul words whole when a title wraps; Typst breaks between syllables.
-#let fsk-words(body) = { show regex("\p{Hangul}+"): box; body }
-
 #let fsk-parts(it) = {
-  let whole = (number: none, title: fsk-words(it.body))
+  let whole = (number: none, title: it.body)
   if not document-format.enabled("headings") { return whole }
   let sources = query(heading.where(outlined: false).before(it.location()))
   if sources.len() == 0 { return whole }
@@ -21,7 +18,7 @@
   } else { return whole }
   if rest == "" { (number: number, title: none) }
   else if rest == " {title}" {
-    (number: number, title: fsk-words(document-format.without-prefix(src.body, info.prefix)))
+    (number: number, title: document-format.without-prefix(src.body, info.prefix))
   } else { whole }
 }
 
@@ -175,7 +172,9 @@
   set document(title: full-title) if title != none
   set text(lang: lang, font: fsk-font, size: size, fill: ink, spacing: fsk-word-space, tracking: fsk-tracking)
   // Equation Hangul in Pretendard Regular, not an installed fallback font or the math font's weight (Book 450).
-  show math.equation: set text(font: ("New Computer Modern Math", ..fsk-font), weight: 400)
+  // Glyph bounds, as math sizes its text: the boxes around Hangul words would otherwise cut the parentheses.
+  show math.equation: set text(font: ("New Computer Modern Math", ..fsk-font), weight: 400,
+    top-edge: "bounds", bottom-edge: "bounds")
   set par(justify: true, leading: fsk-leading(size, pitch), spacing: gap(0.3))
   set block(spacing: gap(0.3))
   set page(
@@ -256,7 +255,6 @@
   show regex("(표|그림) [0-9]+:"): fsk-caption-label
 
   show table.hline: none
-  show table.cell: it => fsk-words(it)
   set table(inset: (x: 0.75em, y: 0.8em), fill: (_, y) => if y == 0 { soft },
     stroke: (x, y) => (
       top: if y == 1 { 0.6pt + accent.lighten(55%) } else if y > 1 { 0.35pt + rgb("#dfe4ea") },
@@ -301,7 +299,7 @@
         set par(justify: false, leading: 0.4em)
         // A run of Latin words (Formula Student Korea) stays on one line.
         show regex("[A-Za-z]+( [A-Za-z]+)*"): box
-        fsk-balanced(head(size: size * 3.4, weight: "bold", fill: ink, fsk-words(title)))
+        fsk-balanced(head(size: size * 3.4, weight: "bold", fill: ink, title))
       })
       if subtitle != none {
         v(6mm)
@@ -359,4 +357,8 @@
         number-width: "proportional", top-edge: "cap-height", bottom-edge: "baseline", label)))
 }
 
+// Typst breaks Hangul between syllables: box each word with Hangul in it, as keep-all does on the web.
+// Left out: chip brackets, quotes Typst makes smart, and the Lua filter's word joiner, which glues a reference on.
+// A closing . , : ; stays out too, to hang into the margin; no line starts with one.
+#show regex("[^\\s\\[\\]\"'\u{2060}]*\\p{Hangul}(?:[^\\s\\[\\]\"'\u{2060}]*[^\\s\\[\\]\"'\u{2060}.,:;])?"): box
 #show regex("\\[[^\\]\\n]+\\]"): it => fsk-chip(it.text.slice(1, -1))
