@@ -22,7 +22,7 @@ npm ci
 ## Build
 
 ```sh
-npm run build   # web document in output, with output/rules.pdf
-npm run serve   # live preview of the web document and PDF at http://localhost:8000
+npm run build   # web and PDF into output
+npm run serve   # live preview at localhost:8000
 npm run clean   # remove .build and output
 ```

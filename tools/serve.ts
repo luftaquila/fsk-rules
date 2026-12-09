@@ -5,8 +5,7 @@ import { createInterface } from "node:readline";
 import { fetchTools } from "./fetch.ts";
 import { CONFIG, FONTS, IMAGES, ROOT, SOURCE } from "./lib/paths.ts";
 
-// Preview while editing: the VitePress dev server, and typst watch writing the PDF the site links.
-// It is not the build: npm run build makes what is published.
+// Live preview with the VitePress dev server and typst watch; not the published build.
 const PORT = "8000";
 const WEB = join(ROOT, ".build/dev/web");
 const PDF = join(ROOT, ".build/dev/pdf");
