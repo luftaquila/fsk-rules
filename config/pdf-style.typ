@@ -113,9 +113,10 @@
 #let fsk-toc-labels = regex("\\[[^\\]\\n]+\\] ?| \\[[^\\]\\n]+\\]")
 
 // The contents title: a level-1 bookmark only, unoutlined and before the numbering.
+// Labelled as the running heads' link target.
 #let fsk-toc-heading(name, look) = {
   show heading: _ => look
-  heading(level: 1, outlined: false, bookmarked: true, name)
+  [#heading(level: 1, outlined: false, bookmarked: true, name)<fsk-toc>]
 }
 
 #let fsk-bookmark-title(title) = {
@@ -185,9 +186,18 @@
       if here().page() == 1 or fsk-starts-here(1) { return }
       let part = fsk-current(1)
       let chapter = fsk-current(2)
+      // The part head links to the table of contents, the chapter head to its part's opener page.
+      // One box: one link per head, not one per Hangul word box.
+      let toc = query(<fsk-toc>)
+      let to(target, body) = if target == none { body } else { link(target, box(body)) }
+      // Numbers in the accent, as the page number below and the headings' numbers.
+      let running(h) = {
+        let p = fsk-parts(h)
+        fsk-join((number: if p.number != none { text(weight: "medium", fill: accent, p.number) }, title: p.title))
+      }
       pad(left: -gutter, head(size: small, fill: muted, grid(columns: (1fr, 1fr),
-        align(left, if part != none { fsk-join(fsk-parts(part), gap: 0.6em) }),
-        align(right, if chapter != none { fsk-join(fsk-parts(chapter), gap: 0.6em) }),
+        align(left, if part != none { to(if toc.len() > 0 { toc.first().location() }, running(part)) }),
+        align(right, if chapter != none { to(if part != none { part.location() }, running(chapter)) }),
       )))
     },
     footer-descent: 8mm,
