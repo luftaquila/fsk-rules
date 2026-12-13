@@ -3402,7 +3402,7 @@ TS와 LVS 사이의 절연 거리가 항상 유지되도록 모든 부품과 배
 
 TS와 LVS가 같은 PCB에 있을 때 두 시스템은 필수 간격 이상 떨어져 있어야 하며, 각 영역은 보드에 명확하게 표시되어야 한다. 같은 PCB 위의 TS 회로 사이도 필수 간격 이상 떨어져 있어야 한다.
 
-PCB의 트레이스 등에 적용되는 필수 간격은 \ref{tbl-pcb-spacing}의 조건을 만족해야 하며, 이때 전압은 두 도체 사이의 전위차를 의미한다. 공간거리와 연면거리의 요구사항을 모두 만족해야 한다. 절연 코팅을 한 경우에는 연면거리 대신 절연 코팅 시 연면거리를 적용한다.
+PCB의 트레이스 등에 적용되는 필수 간격은 \ref{tbl-pcb-spacing}의 조건을 만족해야 하며, 이때 전압은 두 도체 사이의 전위차를 의미한다. 공간거리와 연면거리의 요구사항을 모두 만족해야 한다. 절연 코팅을 한 경우에는 연면거리 대신 절연 코팅 시 연면거리를 적용한다. 공간거리와 연면거리의 예시는 \ref{fig-clearance-creepage}과 같다.
 
 정격 전압이 최대 TS 전압 이상인 포토커플러와 같은 집적회로는 필수 간격을 만족하지 못하더라도 사용할 수 있다.
 
@@ -3416,6 +3416,8 @@ PCB의 트레이스 등에 적용되는 필수 간격은 \ref{tbl-pcb-spacing}�
 | 300~600 V DC | 3.0 mm | 20 mm | 4.0 mm |
 
 연면거리를 만족하기 위한 구조물 또는 공극은 폭이 1.5 mm 이상이어야 한다. \ref{tbl-pcb-spacing}의 절연 코팅은 PCB 기판 위의 절연 코팅을 의미하며, 솔더 레지스트는 절연 코팅으로 인정하지 않는다.
+
+![공간거리와 연면거리](assets/images/clearance-creepage.png){#fig-clearance-creepage width=94%}
 
 #### 조항 {#clause-ts-lvs-spacing-evidence}
 
@@ -4096,7 +4098,7 @@ BMS는 노트북을 연결하는 등의 방법으로 \ref{clause-bms-measurement
 
 #### 조항 {#clause-sdc-powers-airs}
 
-SDC는 \ref{section-accumulator-isolation-relays}의 AIR 및 \ref{section-precharge-circuit}의 초기 충전 회로를 구동하는 전력을 직접 전달해야 한다. SDC의 예시 회로도는 \ref{fig-ef-sdc}과 같다.
+SDC는 \ref{section-accumulator-isolation-relays}의 AIR 및 \ref{section-precharge-circuit}의 초기 충전 회로를 구동하는 전력을 직접 전달해야 한다. SDC의 예시 회로도는 \ref{fig-ef-sdc}와 같다.
 
 ![전기포뮬러 SDC의 예시 회로도](assets/images/ef-sdc.png){#fig-ef-sdc width=100%}
 

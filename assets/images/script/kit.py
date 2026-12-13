@@ -281,8 +281,8 @@ class Fig:
             self.arrowhead(a, b, color)
 
     def dim(self, a: Point, b: Point, label: str, offset=0.0, ext=True, color=INK,
-            text_side=1, size=SMALL, gap=6, along=0.5, outside=False) -> None:
-        """Aligned dimension a-b; `offset` canvas px moves the line to the left of a->b, `text_side` 1 left or -1 right, `outside` puts the arrows outside."""
+            text_side=1, size=SMALL, gap=6, along=0.5, outside=False, halo=True) -> None:
+        """Aligned dimension a-b; `offset` canvas px moves the line to the left of a->b, `text_side` 1 left or -1 right, `outside` puts the arrows outside, `halo` False leaves the value without its white edge when it lies on a filled face."""
         (ax, ay), (bx, by) = self.px(a), self.px(b)
         L = math.hypot(bx - ax, by - ay) or 1
         ux, uy = (bx - ax) / L, (by - ay) / L
@@ -315,7 +315,7 @@ class Fig:
         # The label sits on the far side of the dimension line; text_side=-1 puts it on the near side.
         side = text_side * (1 if offset >= 0 else -1)
         x, y = m[0] + nx * side * (size * 0.85 + 3), m[1] + ny * side * (size * 0.85 + 3)
-        self.items.append(label_svg(x, y, label, size, "middle", "middle", color, ang, True))
+        self.items.append(label_svg(x, y, label, size, "middle", "middle", color, ang, halo))
 
     def angle(self, c: Point, r: float, a0: float, a1: float, label: str, color=INK, size=SMALL,
               label_r: float | None = None, arrows=True) -> None:
