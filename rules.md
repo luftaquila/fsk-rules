@@ -1295,7 +1295,7 @@ SEF에는 주요 구조의 모든 부재와 그 기계적 체결 상세를 보�
 
 전방 롤 후프 지지대, 메인 롤 후프 지지대 및 메인 롤 후프 지지대 지지부를 주요 구조에 부착할 때 \ref{fig-bolted-bracing-support}과 같이 볼트가 튜브 중심선상에 있으면 호칭 M10, 강도 등급 8.8의 볼트 1개로 충분하다.
 
-![볼트 체결식 롤 후프 지지대 지지부](assets/images/bolted-bracing-support.png){#fig-bolted-bracing-support width=70%}
+![볼트 체결식 롤 후프 지지대 지지부](assets/images/bolted-bracing-support.png){#fig-bolted-bracing-support width=67%}
 
 #### 조항 {#clause-bolted-panel-fasteners}
 
