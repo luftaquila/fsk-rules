@@ -9,6 +9,8 @@
     "build": "node tools/web.ts && node tools/pdf.ts",
     "serve": "node tools/serve.ts",
     "tools": "node tools/fetch.ts",
+    "format": "prettier --write rules.md",
+    "format:check": "prettier --check rules.md",
     "clean": "node -e \"for (const d of ['.build', 'output']) require('node:fs').rmSync(d, { recursive: true, force: true })\""
   },
   "dependencies": {
@@ -23,5 +25,8 @@
     "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
     "esbuild@0.21.5": true
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
   }
 }
