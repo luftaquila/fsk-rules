@@ -434,16 +434,6 @@ ESO는 TS 작업에 관한 실무 및 이론 교육을 이수했음을 증명해
 
 윙이 있는 차량을 밀 때는 전방 윙 양쪽에 각각 한 명씩, 총 두 명의 팀원이 걸어가야 한다.
 
-### 무선설비 {#section-radio-equipment}
-
-#### 조항 {#clause-radio-legal-requirements}
-
-팀이 사용하는 무선설비는 대한민국 전파법에 따른 기술기준을 충족해야 한다.
-
-#### 조항 {#clause-reserved-radio-band}
-
-팀은 경기장에서 921.8 MHz 이상 923.5 MHz 이하 대역으로 전파를 송신할 수 없다.
-
 ### [CF] 엔진 작동 {#section-engine-operation}
 
 #### 조항 {#clause-paddock-engine-running}
@@ -568,6 +558,16 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 #### 조항 {#clause-eso-during-charging}
 
 충전 중에는 충전 절차를 아는 ESO 한 명이 축전지 곁에 있어야 한다.
+
+### 무선설비 {#section-radio-equipment}
+
+#### 조항 {#clause-radio-legal-requirements}
+
+팀이 사용하는 무선설비는 대한민국 전파법에 따른 기술기준을 충족해야 한다.
+
+#### 조항 {#clause-reserved-radio-band}
+
+팀은 경기장에서 921.8 MHz 이상 923.5 MHz 이하 대역으로 전파를 송신할 수 없다.
 
 # T 공통 기술 사항 {#part-t}
 
