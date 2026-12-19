@@ -789,6 +789,7 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 - **드라이 타이어**
 
   경주용 레인 타이어를 제외한 타이어를 사용할 수 있으며, 검차를 받을 때 차량에 장착한 타이어를 사용해야 한다.
+
 - **레인 타이어**
 
   경주용 슬릭 타이어를 제외하고 트레드 깊이가 2.4 mm 이상인 타이어를 사용할 수 있다.
@@ -890,11 +891,11 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 
 : 사용 위치별 튜브 최소 규격 {#tbl-tube-size}
 
-| 사용 위치 | 원형(외경 × 두께) | 각형(가로 × 세로 × 두께) |
-| --- | --- | --- |
-| 메인 롤 후프, 전방 롤 후프, 어깨벨트 장착부 | 25 mm × 1.8 mm | 불가 |
-| 측면 충격 구조, 전방 충격 보호 구조, 롤 후프 지지대 | 25 mm × 1.6 mm | 불가 |
-| 나머지 섀시 | 20 mm × 1.2 mm | 25 mm × 25 mm × 1.6 mm |
+| 사용 위치                                           | 원형(외경 × 두께) | 각형(가로 × 세로 × 두께) |
+| --------------------------------------------------- | ----------------- | ------------------------ |
+| 메인 롤 후프, 전방 롤 후프, 어깨벨트 장착부         | 25 mm × 1.8 mm    | 불가                     |
+| 측면 충격 구조, 전방 충격 보호 구조, 롤 후프 지지대 | 25 mm × 1.6 mm    | 불가                     |
+| 나머지 섀시                                         | 20 mm × 1.2 mm    | 25 mm × 25 mm × 1.6 mm   |
 
 합금강이나 다른 재료로 된 튜브를 사용하는 경우에도 \ref{tbl-tube-size}보다 얇은 튜브는 사용할 수 없다.
 
@@ -902,11 +903,11 @@ TSAC에서 작업하는 동안 TSAC의 부품과 모듈 중 현재 작업 대상
 >
 > : 최소 재료 요구사항 {#tbl-min-material}
 >
-> | 사용 위치 | 최소 벽 두께 | 최소 단면적 | 최소 단면2차모멘트 |
-> | --- | --- | --- | --- |
-> | 메인 롤 후프, 전방 롤 후프, 어깨벨트 바 | 2.0 mm | 173 mm² | 11,320 mm⁴ |
-> | 위 항목을 제외한 충격 구조, 전방 벌크헤드, 롤 후프 지지대, 운전자 안전벨트 부착부 | 1.2 mm | 119 mm² | 8,509 mm⁴ |
-> | 전방 벌크헤드 지지부, 메인 롤 후프 지지대 지지부 | 1.2 mm | 91 mm² | 6,695 mm⁴ |
+> | 사용 위치                                                                         | 최소 벽 두께 | 최소 단면적 | 최소 단면2차모멘트 |
+> | --------------------------------------------------------------------------------- | ------------ | ----------- | ------------------ |
+> | 메인 롤 후프, 전방 롤 후프, 어깨벨트 바                                           | 2.0 mm       | 173 mm²     | 11,320 mm⁴         |
+> | 위 항목을 제외한 충격 구조, 전방 벌크헤드, 롤 후프 지지대, 운전자 안전벨트 부착부 | 1.2 mm       | 119 mm²     | 8,509 mm⁴          |
+> | 전방 벌크헤드 지지부, 메인 롤 후프 지지대 지지부                                  | 1.2 mm       | 91 mm²      | 6,695 mm⁴          |
 >
 > [2028년 도입]
 
@@ -2363,13 +2364,13 @@ LV 배터리는 견고하게 장착되어야 하며 \ref{clause-rollover-protect
 
 리튬인산철(LiFePO4)을 제외한 리튬 화학계 배터리 팩과 화학 종류에 관계없는 모든 하이브리드 시스템 에너지 저장장치는 다음을 충족해야 한다.
 
-1) \ref{clause-flame-resistant-material}의 난연성 요건을 충족하는 케이스를 사용해야 한다.
-2) 셀의 지정 최대 방전 전류 이하에서 작동하는 과전류 보호장치를 포함해야 한다.
-3) 셀 온도를 셀 제조사 데이터시트의 허용 온도 상한과 60 °C 중 낮은 값 미만으로 유지하는 온도 보호 기능을 포함해야 한다.
-4) 셀 전압을 셀 제조사 데이터시트의 허용 전압 범위 안에 유지하는 전압 보호 기능을 포함해야 한다.
-5) 감시하는 전압과 측정 온도를 노트북이나 스마트폰 연결 등으로 표시할 수 있어야 한다.
+1. \ref{clause-flame-resistant-material}의 난연성 요건을 충족하는 케이스를 사용해야 한다.
+2. 셀의 지정 최대 방전 전류 이하에서 작동하는 과전류 보호장치를 포함해야 한다.
+3. 셀 온도를 셀 제조사 데이터시트의 허용 온도 상한과 60 °C 중 낮은 값 미만으로 유지하는 온도 보호 기능을 포함해야 한다.
+4. 셀 전압을 셀 제조사 데이터시트의 허용 전압 범위 안에 유지하는 전압 보호 기능을 포함해야 한다.
+5. 감시하는 전압과 측정 온도를 노트북이나 스마트폰 연결 등으로 표시할 수 있어야 한다.
 
-국내에서 정식으로 판매되는 상용 리튬 기반 LV 배터리는 \ref{clause-lv-battery-casing}과 이 조항의 1)부터 4)까지의 요건을 충족한 것으로 인정한다.
+국내에서 정식으로 판매되는 상용 리튬 기반 LV 배터리는 \ref{clause-lv-battery-casing}과 이 조항의 1번부터 4번까지의 요건을 충족한 것으로 인정한다.
 
 ### 가속 페달 위치 센서(APPS) {#section-apps}
 
@@ -2462,7 +2463,7 @@ SCS는 다음에 영향을 미치는 모든 전기 신호를 의미한다.
 - (c) 프로그래밍 가능한 장치에서 사용되는 센서 신호의 고장
   - 각도 센서의 기계적으로 불가능한 각도 등 신호가 유효 범위를 벗어난 상태
 
-> 하나의 신호가 위 여러 분류에 동시에 해당할 수 있다. 케이블로 전송되는 아날로그 신호는 \ref{clause-scs-single-failures}.a, \ref{clause-scs-single-failures}.b 및 \ref{clause-scs-single-failures}.c에 모두 해당할 수 있다. [2028년 도입]
+> 하나의 신호가 위 여러 분류에 동시에 해당할 수 있다. 케이블로 전송되는 아날로그 신호는 \ref{clause-scs-single-failures} (a), \ref{clause-scs-single-failures} (b) 및 \ref{clause-scs-single-failures} (c)에 모두 해당할 수 있다. [2028년 도입]
 
 #### 조항 {#clause-safe-state-definition}
 
@@ -3418,12 +3419,12 @@ PCB의 트레이스 등에 적용되는 필수 간격은 \ref{tbl-pcb-spacing}�
 
 : TS와 LV 사이에 요구되는 간격 {#tbl-pcb-spacing}
 
-| 전압 | 공간거리 | 연면거리 | 절연 코팅 시 연면거리 |
-| --- | --- | --- | --- |
-| 0~50 V DC | 1.0 mm | 4 mm | 1.0 mm |
-| 50~150 V DC | 1.0 mm | 5 mm | 1.0 mm |
-| 150~300 V DC | 1.5 mm | 10 mm | 2.0 mm |
-| 300~600 V DC | 3.0 mm | 20 mm | 4.0 mm |
+| 전압         | 공간거리 | 연면거리 | 절연 코팅 시 연면거리 |
+| ------------ | -------- | -------- | --------------------- |
+| 0~50 V DC    | 1.0 mm   | 4 mm     | 1.0 mm                |
+| 50~150 V DC  | 1.0 mm   | 5 mm     | 1.0 mm                |
+| 150~300 V DC | 1.5 mm   | 10 mm    | 2.0 mm                |
+| 300~600 V DC | 3.0 mm   | 20 mm    | 4.0 mm                |
 
 연면거리를 만족하기 위한 구조물 또는 공극은 폭이 1.5 mm 이상이어야 한다. \ref{tbl-pcb-spacing}의 절연 코팅은 PCB 기판 위의 절연 코팅을 의미하며, 솔더 레지스트는 절연 코팅으로 인정하지 않는다.
 
@@ -4338,53 +4339,53 @@ TSAC는 핸드카트에 장착된 후 핸드카트를 정상적으로 사용할 
 
 ## 약어 {#section-appendix-abbreviations}
 
-| 약어 | 영문 | 한국어 |
-| --- | --- | --- |
-| AIP | Anti Intrusion Plate | 침입 방지판 |
-| AIR | Accumulator Isolation Relay | 축전지 절연 릴레이 |
-| APPS | Accelerator Pedal Position Sensor | 가속 페달 위치 센서 |
+| 약어 | 영문                                           | 한국어                          |
+| ---- | ---------------------------------------------- | ------------------------------- |
+| AIP  | Anti Intrusion Plate                           | 침입 방지판                     |
+| AIR  | Accumulator Isolation Relay                    | 축전지 절연 릴레이              |
+| APPS | Accelerator Pedal Position Sensor              | 가속 페달 위치 센서             |
 | ASES | Accumulator Structural Equivalency Spreadsheet | 축전지 구조 동등성 스프레드시트 |
-| BMS | Battery Management System | 축전지 관리 시스템 |
-| BOTS | Brake Over-Travel Switch | 제동장치 미작동 감지장치 |
-| BSE | Brake System Encoder | 제동 시스템 인코더 |
-| BSPD | Brake System Plausibility Device | 제동 시스템 타당성 장치 |
-| CF | C-Formula | 내연기관포뮬러 |
-| CFRP | Carbon Fiber Reinforced Plastic | 탄소섬유 강화 플라스틱 |
-| CGS | Compressed Gas System | 압축가스 시스템 |
-| DI | Direct Injection | 직접 분사 |
-| DNF | Did Not Finish | 미완주 |
-| ECU | Electronic Control Unit | 전자 제어 장치 |
-| EF | E-Formula | 전기포뮬러 |
-| EI | Flexural Rigidity | 굽힘 강성 |
-| ESF | Electrical System Form | 전기 시스템 보고서 |
-| ESO | Electrical System Officer | 전기 시스템 관리자 |
-| ETC | Electronic Throttle Control | 전자식 스로틀 제어 |
-| FDM | Fused Deposition Modeling | 용융 적층 모델링 |
-| FHR | Frontal Head Restraint | 전방 머리 지지 장치 |
-| HPHS | High Pressure Hydraulic System | 고압 유압 시스템 |
-| HPI | High Pressure Injection | 고압 분사 |
-| HSC | Hybrid Storage Container | 하이브리드 저장 컨테이너 |
-| HSF | Hybrid System Form | 하이브리드 시스템 보고서 |
-| HV | High Voltage | 고전압 |
-| HVD | High Voltage Disconnect | 고전압 분리장치 |
-| HY | Combustion Hybrid Vehicle | 내연기관 하이브리드 차량 |
-| IA | Impact Attenuator | 충격 흡수장치 |
-| IMD | Insulation Monitoring Device | 절연 감시장치 |
-| LPI | Low Pressure Injection | 저압 분사 |
-| LSD | Limited Slip Differential | 차동 제한장치 |
-| LV | Low Voltage | 저전압 |
-| LVMS | Low Voltage Master Switch | 저전압 주 비상 정지 스위치 |
-| LVS | Low Voltage System | 저전압 시스템 |
-| PCB | Printed Circuit Board | 인쇄 회로 기판 |
-| RTD | Ready-to-drive | 운전 준비 완료 |
-| RTDS | Ready-to-drive Sound | 운전 준비 완료 상태음 |
-| SCS | System Critical Signal | 시스템 중요 신호 |
-| SDC | Shutdown Circuit | 차단 회로 |
-| SEF | Structural Equivalency Form | 구조 동등성 양식 |
-| SES | Structural Equivalency Spreadsheet | 구조 동등성 스프레드시트 |
-| TPS | Throttle Position Sensor | 스로틀 위치 센서 |
-| TS | Tractive System | 구동 시스템 |
-| TSAC | Tractive System Accumulator Container | TS 축전지 컨테이너 |
-| TSAL | Tractive System Active Light | 구동 시스템 활성 표시등 |
-| TSMP | Tractive System Measuring Point | 구동 시스템 측정점 |
-| TSMS | Tractive System Master Switch | 구동 시스템 주 비상 정지 스위치 |
+| BMS  | Battery Management System                      | 축전지 관리 시스템              |
+| BOTS | Brake Over-Travel Switch                       | 제동장치 미작동 감지장치        |
+| BSE  | Brake System Encoder                           | 제동 시스템 인코더              |
+| BSPD | Brake System Plausibility Device               | 제동 시스템 타당성 장치         |
+| CF   | C-Formula                                      | 내연기관포뮬러                  |
+| CFRP | Carbon Fiber Reinforced Plastic                | 탄소섬유 강화 플라스틱          |
+| CGS  | Compressed Gas System                          | 압축가스 시스템                 |
+| DI   | Direct Injection                               | 직접 분사                       |
+| DNF  | Did Not Finish                                 | 미완주                          |
+| ECU  | Electronic Control Unit                        | 전자 제어 장치                  |
+| EF   | E-Formula                                      | 전기포뮬러                      |
+| EI   | Flexural Rigidity                              | 굽힘 강성                       |
+| ESF  | Electrical System Form                         | 전기 시스템 보고서              |
+| ESO  | Electrical System Officer                      | 전기 시스템 관리자              |
+| ETC  | Electronic Throttle Control                    | 전자식 스로틀 제어              |
+| FDM  | Fused Deposition Modeling                      | 용융 적층 모델링                |
+| FHR  | Frontal Head Restraint                         | 전방 머리 지지 장치             |
+| HPHS | High Pressure Hydraulic System                 | 고압 유압 시스템                |
+| HPI  | High Pressure Injection                        | 고압 분사                       |
+| HSC  | Hybrid Storage Container                       | 하이브리드 저장 컨테이너        |
+| HSF  | Hybrid System Form                             | 하이브리드 시스템 보고서        |
+| HV   | High Voltage                                   | 고전압                          |
+| HVD  | High Voltage Disconnect                        | 고전압 분리장치                 |
+| HY   | Combustion Hybrid Vehicle                      | 내연기관 하이브리드 차량        |
+| IA   | Impact Attenuator                              | 충격 흡수장치                   |
+| IMD  | Insulation Monitoring Device                   | 절연 감시장치                   |
+| LPI  | Low Pressure Injection                         | 저압 분사                       |
+| LSD  | Limited Slip Differential                      | 차동 제한장치                   |
+| LV   | Low Voltage                                    | 저전압                          |
+| LVMS | Low Voltage Master Switch                      | 저전압 주 비상 정지 스위치      |
+| LVS  | Low Voltage System                             | 저전압 시스템                   |
+| PCB  | Printed Circuit Board                          | 인쇄 회로 기판                  |
+| RTD  | Ready-to-drive                                 | 운전 준비 완료                  |
+| RTDS | Ready-to-drive Sound                           | 운전 준비 완료 상태음           |
+| SCS  | System Critical Signal                         | 시스템 중요 신호                |
+| SDC  | Shutdown Circuit                               | 차단 회로                       |
+| SEF  | Structural Equivalency Form                    | 구조 동등성 양식                |
+| SES  | Structural Equivalency Spreadsheet             | 구조 동등성 스프레드시트        |
+| TPS  | Throttle Position Sensor                       | 스로틀 위치 센서                |
+| TS   | Tractive System                                | 구동 시스템                     |
+| TSAC | Tractive System Accumulator Container          | TS 축전지 컨테이너              |
+| TSAL | Tractive System Active Light                   | 구동 시스템 활성 표시등         |
+| TSMP | Tractive System Measuring Point                | 구동 시스템 측정점              |
+| TSMS | Tractive System Master Switch                  | 구동 시스템 주 비상 정지 스위치 |
