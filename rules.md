@@ -1,5 +1,6 @@
 ---
 title: Formula Student Korea 규정
+short-title: FSK 규정
 year: 2027
 subtitle: 한국자동차공학회
 label: 한국자동차공학회 규정
