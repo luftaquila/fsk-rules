@@ -21,7 +21,7 @@ const { values, positionals } = parseArgs({
     base: { type: "string", default: "/" },
     // For npm run serve: no fresh folder, whole fonts, and no VitePress build.
     dev: { type: "boolean", default: false },
-    // The site and the built PDF beside the output, in one HTML file.
+    // One HTML file of the site and the rules.pdf already built beside it.
     single: { type: "boolean", default: false },
   },
   allowPositionals: true,
@@ -29,13 +29,13 @@ const { values, positionals } = parseArgs({
 const { single } = values;
 const base = single ? "/" : values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
 const root = join(ROOT, values.dev ? ".build/dev/web" : single ? ".build/single" : ".build/web");
-// VitePress empties this folder, so the PDF and the single HTML file are built into it afterwards.
-const dist = single
-  ? join(ROOT, ".build/single-site")
-  : resolve(positionals[0] || join(ROOT, "output"));
-const singleFile = resolve(positionals[0] || join(ROOT, "output/rules.html"));
-const pdf = join(dirname(singleFile), "rules.pdf");
-if (single && !existsSync(pdf)) throw new Error(`${pdf}이 없습니다: node tools/pdf.ts를 먼저 실행하세요`);
+const output = resolve(positionals[0] || join(ROOT, single ? "output/rules.html" : "output"));
+// VitePress empties this folder, so the PDF and the single HTML file are built after the site.
+const dist = single ? join(ROOT, ".build/single-site") : output;
+const pdfLink = `${base}rules.pdf`;
+const singlePdf = join(dirname(output), "rules.pdf");
+if (single && !existsSync(singlePdf))
+  throw new Error(`${singlePdf}이 없습니다: node tools/pdf.ts를 먼저 실행하세요`);
 
 const read = (name: string) =>
   existsSync(join(CONFIG, name)) ? readFileSync(join(CONFIG, name), "utf8") : undefined;
@@ -64,20 +64,28 @@ put("public/fonts/Pretendard-LICENSE.txt", readFileSync(join(FONTS, "Pretendard-
 
 const media = new Map<string, string>();
 const sizes = new Map<string, { width: number; height: number }>();
-for (const path of imagePaths().sort()) {
-  let data = readFileSync(join(ROOT, path));
-  let url = `/images/${basename(path)}`;
-  const { width, height } = await sharp(data).metadata();
-  // Lossless, for a smaller file.
-  if (single && /\.png$/i.test(path)) {
-    data = await sharp(data).webp({ lossless: true, effort: 6 }).toBuffer();
-    url = url.replace(/\.png$/i, ".webp");
+const images = await Promise.all(
+  imagePaths().sort().map(async (path) => {
+    const data = readFileSync(join(ROOT, path));
+    const { width, height, format } = await sharp(data).metadata();
+    // WebP holds the same pixels in fewer bytes.
+    const webp = single && format === "png"
+      ? await sharp(data).webp({ lossless: true, effort: 6 }).toBuffer()
+      : undefined;
+    const url = single
+      ? `data:image/${webp ? "webp" : format};base64,${(webp ?? data).toString("base64")}`
+      : `/images/${basename(path)}`;
+    return { path, data, url, size: { width, height } };
+  }),
+);
+for (const { path, data, url, size } of images) {
+  if (!single) {
+    const same = [...media].find(([, u]) => u === url);
+    if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
+    put(join("public", url), data);
   }
-  const same = [...media].find(([, u]) => u === url);
-  if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
   media.set(path, url);
-  sizes.set(url, { width, height });
-  put(join("public", url), data);
+  sizes.set(url, size);
 }
 
 const numberId = (number: string) => {
@@ -108,14 +116,19 @@ const doc = renderDocument(file.source, {
 for (const w of doc.warnings) console.warn(`WARNING: ${w}`);
 const slugs = new Map<(typeof doc.pages)[number], string>();
 for (const page of doc.pages) {
+  // rules.html is the single file.
   if (["index", "404", "rules"].includes(page.id))
     throw new Error(`페이지 주소로 쓸 수 없는 제목 id: ${page.id}`);
   slugs.set(page, page.id);
 }
 const links = new Map<string, string>();
+// The page of each anchor, for the single file, whose address has only the anchor.
+const owners: Record<string, string> = { "document-title": "index" };
 for (const page of doc.pages)
-  for (const m of page.html.matchAll(/\bid="([^"]+)"/g))
+  for (const m of page.html.matchAll(/\bid="([^"]+)"/g)) {
     links.set(file.path + "#" + m[1], `${base}${slugs.get(page)}.html#${m[1]}`);
+    owners[m[1]] = slugs.get(page)!;
+  }
 const html = (value: string, path: string) =>
   value
     .replace(/href="#([^"]+)"/g, (all, id) =>
@@ -152,24 +165,21 @@ const sidebar: SidebarItem[] = sidebarItems(
   (page) => `/${slugs.get(page)}`,
 );
 
-// The page of each anchor, for the single file, whose address has only the anchor.
-const owners = { "document-title": "index", ...Object.fromEntries(doc.pages.flatMap((page) =>
-  [...page.html.matchAll(/\bid="([^"]+)"/g)].map((m) => [m[1], slugs.get(page)]))) };
-
 put(
   ".vitepress/theme/index.js",
   `import DefaultTheme from 'vitepress/theme-without-fonts';
 import './style.css';
-${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${single ? singleFileScript(owners) : ""}${popoverScript}
+${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${single ? singleFileScript(owners, pdfLink) : ""}${popoverScript}
 export default {extends:DefaultTheme,enhanceApp({router,siteData}){
   if(typeof window === 'undefined')return;
   // detailedView only sets the first default; a reader's earlier choice is stored, so restore it.
   try{localStorage.setItem('vitepress:local-search-detailed-list','true')}catch{}
   referencePopovers(import.meta.env.BASE_URL${single ? ",singleFile(router,siteData)" : ""});
-}${single ? ",setup:openAddress" : ""}};
+}${single ? ",setup:startSingleFile" : ""}};
 `,
 );
 const configuration = {
+  // From disk nothing can be preloaded or prefetched, and the single file holds every page.
   vite: { build: { assetsInlineLimit: 0, ...(single && { modulePreload: false }) } },
   ...(single && { router: { prefetchLinks: false } }),
   title,
@@ -184,7 +194,7 @@ const configuration = {
     socialLinks: [
       {
         icon: { svg: readFileSync(join(ROOT, "tools/icons/file-pdf.svg"), "utf8").trim() },
-        link: `${base}rules.pdf`,
+        link: pdfLink,
         ariaLabel: "PDF 문서",
       },
     ],
@@ -260,7 +270,7 @@ else {
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] },
   );
   if (single) {
-    await writeSingleFile(dist, pdf, singleFile);
-    console.log(singleFile);
+    await writeSingleFile(dist, singlePdf, output);
+    console.log(output);
   } else console.log(`${dist} (base ${base})`);
 }

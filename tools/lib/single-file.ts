@@ -1,20 +1,22 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+// The site and its PDF as one HTML file that also opens from disk.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { build } from "vite";
-
-/** The site and its PDF as one HTML file that also opens from disk. */
 
 const PDF_ID = "single-file-pdf";
 
 // Kept as source text for the generated theme. From disk the router can neither load a page file nor
 // change the path, so its hooks show the pages the file holds, and the address has only the anchor.
-export const singleFileScript = (owners: Record<string, string>) =>
+export const singleFileScript = (owners: Record<string, string>, pdfLink: string) =>
   `
 import {createApp,markRaw,nextTick,onMounted} from 'vue';
-const owners=${JSON.stringify(owners)};` +
+import {getScrollOffset} from 'vitepress';
+const owners=${JSON.stringify(owners)},pdfLink=${JSON.stringify(pdfLink)};` +
   String.raw`
-let visit,pdfReady,openAddress=()=>onMounted(()=>{visit();pdfReady=openPdf()});
+// singleFile sets start and navigate, and start sets pdfReady.
+let start,navigate=()=>false,pdfReady;
+const startSingleFile=()=>onMounted(()=>start());
 // The page and anchor a link of the site leads to; null for any other link.
 function destination(href){
   const url=new URL(href,location.href);
@@ -27,7 +29,7 @@ function destination(href){
 }
 function singleFile(router,siteData){
   const pages=window.__pages,route=router.route;
-  let shown,run=0,started=false;
+  let shown,run=0;
   const set=(slug)=>{
     shown=slug;
     route.path=slug==='index'?'/':'/'+slug+'.html';
@@ -41,9 +43,9 @@ function singleFile(router,siteData){
     if(document.readyState!=='complete')await new Promise((done)=>window.addEventListener('load',done,{once:true}));
     await new Promise((done)=>requestAnimationFrame(()=>requestAnimationFrame(done)));
     if(current!==run)return;
-    // A page's own link leads to its top, as on the site.
+    // A page's own link leads to its top, any other to where the router's scrollTo would.
     const target=id===slug||slug==='index'?null:document.getElementById(id);
-    window.scrollTo(0,top??(target?scrollY+target.getBoundingClientRect().top-siteData.value.scrollOffset+parseInt(getComputedStyle(target).paddingTop,10):0));
+    window.scrollTo(0,top??(target?scrollY+target.getBoundingClientRect().top-getScrollOffset()+parseInt(getComputedStyle(target).paddingTop,10):0));
     // The outline marks its place on scroll only.
     window.dispatchEvent(new Event('scroll'));
   };
@@ -53,39 +55,44 @@ function singleFile(router,siteData){
     history.pushState({},'','#'+encodeURIComponent(to.id));
     show(to);
   };
-  visit=()=>show(destination(location.href)??{slug:'index'},history.state?.scrollPosition);
+  const visit=()=>show(destination(location.href)??{slug:'index'},history.state?.scrollPosition);
   history.scrollRestoration='manual';
-  // Kept whenever scrolling stops, as a page being left can no longer save it.
+  // Saved whenever scrolling stops: on Back the address has already changed, and on reload it is too late.
   let stopped;
   window.addEventListener('scroll',()=>{clearTimeout(stopped);stopped=setTimeout(keepScroll,200)});
-  // An address typed by hand; the router has a state for every other change.
+  // Only an address typed by hand arrives here without a state.
   window.addEventListener('hashchange',()=>{if(history.state===null)visit()});
-  // The first call is the router's own start.
   router.onBeforeRouteChange=(href)=>{
-    const to=started&&destination(href);
-    started=true;
+    // Before the first visit, this is the router's own start.
+    const to=run&&destination(href);
     if(to)go(to);
     return false;
   };
   router.onBeforePageLoad=()=>{visit();return false};
-  navigate=(link)=>{
-    const to=destination(link.href);
-    if(!to||(to.slug===shown&&to.id!==to.slug))return false;
+  // Whether the click is dealt with here.
+  navigate=({href})=>{
+    const to=destination(href);
+    // An anchor of no clause, such as the # of the link to the top, would replace the one that names the page.
+    if(!to)return href.split('#')[0]===location.href.split('#')[0];
+    // The router handles an anchor in the open page.
+    if(to.slug===shown&&to.id!==to.slug)return false;
     go(to);
     return true;
   };
+  // The file's HTML is the first page, so Vue must start from it.
   set('index');
   // Every PDF button takes its link from the site data.
-  openPdf=async()=>{
+  const openPdf=async()=>{
     const held=document.getElementById('${PDF_ID}');
     const {body}=await fetch('data:application/gzip;base64,'+held.textContent);
     held.remove();
     const headers={'content-type':'application/pdf'};
     const link=URL.createObjectURL(await new Response(body.pipeThrough(new DecompressionStream('gzip')),{headers}).blob());
     const {themeConfig}=siteData.value;
-    siteData.value={...siteData.value,themeConfig:{...themeConfig,socialLinks:themeConfig.socialLinks.map((item)=>({...item,link}))}};
+    siteData.value={...siteData.value,themeConfig:{...themeConfig,socialLinks:themeConfig.socialLinks.map((item)=>item.link===pdfLink?{...item,link}:item)}};
     return link;
   };
+  start=()=>{visit();pdfReady=openPdf()};
   // For the previews: the target's page as a document.
   const documents=new Map();
   return async(url)=>{
@@ -101,7 +108,6 @@ function singleFile(router,siteData){
     return documents.get(slug)??null;
   };
 }
-let navigate=()=>false,openPdf;
 if(typeof window!=='undefined'){
   const linkOf=(e)=>e.target instanceof Element?e.target.closest('a[href]'):null;
   // VitePress writes /t-3.html#t-3-1, which no new tab could open; #t-3-1 opens this file there.
@@ -114,21 +120,19 @@ if(typeof window!=='undefined'){
   window.addEventListener('click',(e)=>{
     if(e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
     const link=linkOf(e);
-    // The outline and heading anchors stay in the page. The link to the top has no anchor to keep.
+    // The router scrolls to these, even to the page's own heading.
     if(!link||link.matches('.outline-link,.header-anchor'))return;
     // Pressed before the PDF is unpacked.
-    if(link.getAttribute('href')==='/rules.pdf'){
+    if(link.getAttribute('href')===pdfLink){
       e.preventDefault();
-      // The button is a new element by then.
+      // Buttons are keyed by link, so this one is replaced by then.
       pdfReady?.then((href)=>Object.assign(document.createElement('a'),{href,target:'_blank',rel:'noopener'}).click());
       return;
     }
-    if(link.matches('.top-link')||navigate(link))e.preventDefault();
+    if(navigate(link))e.preventDefault();
   },true);
 }
 `;
-
-const MIME: Record<string, string> = { webp: "webp", png: "png", jpg: "jpeg", jpeg: "jpeg" };
 
 /** Inlines a built site (base /) and its PDF into a single HTML file. */
 export async function writeSingleFile(site: string, pdf: string, output: string) {
@@ -138,7 +142,7 @@ export async function writeSingleFile(site: string, pdf: string, output: string)
   const pages =
     files.map((f, i) => `import * as page${i} from "/assets/${f}";`).join("") +
     `window.__pages={${files.map((f, i) => `${JSON.stringify(slug(f))}:page${i}`).join(",")}};`;
-  // The search box imports page files for its excerpts.
+  // The search box imports page files by address for its excerpts; this leads it to the pages held here.
   const importMap = JSON.stringify({
     imports: Object.fromEntries(
       files.map((f) => [`/assets/${f}`, `data:text/javascript,export default window.__pages["${slug(f)}"].default`]),
@@ -165,49 +169,47 @@ export async function writeSingleFile(site: string, pdf: string, output: string)
       {
         name: "single-file",
         enforce: "pre",
+        // KaTeX also lists woff and ttf; every browser with import maps reads woff2.
         transform: (code, id) =>
-          // The pages hold their images as text, which Vite does not inline.
-          /\.md\.[\w-]+\.js$/.test(id)
-            ? code.replace(/\/images\/([^"'\\?]+\.(webp|png|jpe?g))/gi, (_, name, type) =>
-                `data:image/${MIME[type.toLowerCase()]};base64,${readFileSync(join(site, "images", name)).toString("base64")}`)
-            : // Every browser with import maps reads woff2.
-              id.endsWith(".css")
-              ? code.replace(/,\s*url\([^)]*\.(?:woff|ttf)\)\s*format\("(?:woff|truetype)"\)/g, "")
-              : undefined,
+          id.endsWith(".css")
+            ? code.replace(/,\s*url\([^)]*\.(?:woff|ttf)\)\s*format\("(?:woff|truetype)"\)/g, "")
+            : undefined,
         transformIndexHtml: {
           order: "pre",
-          handler: (html) =>
-            html
-              // The bundle holds these scripts already.
-              .replace(/<link rel="modulepreload"[^>]*>/g, "")
-              .replace("<head>", () => `<head><script type="importmap">${importMap}</script><script type="module">${pages}</script>`),
+          handler: (html) => ({
+            // The bundle holds these scripts already.
+            html: html.replace(/<link rel="modulepreload"[^>]*>/g, ""),
+            tags: [
+              { tag: "script", attrs: { type: "importmap" }, children: importMap },
+              { tag: "script", attrs: { type: "module" }, children: pages },
+            ],
+          }),
         },
       },
     ],
   });
   if (!("output" in result)) throw new Error("단일 HTML 빌드 결과가 하나가 아닙니다");
   let html = "";
-  const inline: [tag: RegExp, end: string, element: string][] = [];
+  let style = "";
+  let script = "";
   for (const file of result.output) {
-    const name = file.fileName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    if (file.type === "chunk") {
-      // Vite fills this mark in only when it writes separate files.
-      const code = file.code.replaceAll("__VITE_PRELOAD__", "void 0").replaceAll("</script", "<\\/script");
-      inline.push([new RegExp(`<script type="module"[^>]* src="/${name}"></script>`), "</body>", `<script type="module">${code}</script>`]);
-    } else if (file.fileName === "index.html") html = String(file.source);
-    else if (file.fileName.endsWith(".css"))
-      inline.push([new RegExp(`<link rel="stylesheet"[^>]* href="/${name}">`), "</head>", `<style>${file.source}</style>`]);
+    if (file.type === "chunk") script += file.code;
+    else if (file.fileName === "index.html") html = String(file.source);
+    else if (file.fileName.endsWith(".css")) style += file.source;
     else throw new Error(`단일 HTML에 넣지 못한 파일: ${file.fileName}`);
   }
-  for (const [tag, end, element] of inline) {
-    if (!tag.test(html) || !html.includes(end)) throw new Error(`단일 HTML에 넣을 자리가 없습니다: ${tag}`);
-    html = html.replace(tag, "");
-    const at = html.lastIndexOf(end);
-    html = html.slice(0, at) + element + html.slice(at);
-  }
-  const at = html.lastIndexOf("</body>");
+  const swap = (from: RegExp, to: string) => {
+    if (!from.test(html)) throw new Error(`단일 HTML에 넣을 자리가 없습니다: ${from}`);
+    html = html.replace(from, () => to);
+  };
   const packed = gzipSync(readFileSync(pdf), { level: 9 }).toString("base64");
-  html = html.slice(0, at) + `<script type="application/gzip" id="${PDF_ID}">${packed}</script>` + html.slice(at);
-  mkdirSync(dirname(output), { recursive: true });
+  swap(/<link rel="stylesheet"[^>]*>/, `<style>${style}</style>`);
+  swap(/<script type="module"[^>]* src=[^>]*><\/script>/, "");
+  // Last, so the first page shows while the rest is still being read.
+  swap(
+    /<\/body>/,
+    `<script type="module">${script.replaceAll("</script", "<\\/script")}</script>` +
+      `<script type="application/gzip" id="${PDF_ID}">${packed}</script></body>`,
+  );
   writeFileSync(output, html);
 }

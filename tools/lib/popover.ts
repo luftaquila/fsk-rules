@@ -24,7 +24,8 @@ function referencePopovers(base,load){
     try{url=new URL(link.href)}catch{return null}
     return url.origin===location.origin&&url.hash.length>1&&url.pathname.startsWith(base)?link:null;
   };
-  // The target's page: the open document, or the static page fetched once. The single file loads its own.
+  // The target's page: the open document, or the static page fetched once.
+  // The single file passes load, as it has no page to fetch.
   const source=(url)=>{
     if(load)return load(url);
     const path=page(url.pathname);
