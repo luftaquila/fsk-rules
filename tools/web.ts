@@ -205,7 +205,7 @@ const configuration = {
   cleanUrls: false,
   ignoreDeadLinks: true,
   themeConfig: {
-    siteTitle: format.shortTitle && escape(withYear(format.shortTitle)),
+    siteTitle: front["short-title"] && escape(withYear(String(front["short-title"]))),
     nav: [],
     socialLinks: [
       {

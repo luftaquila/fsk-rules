@@ -31,7 +31,7 @@ function run(command: string, args: string[], cwd: string) {
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
 const PDF_SETTINGS = ["title", "year", "subtitle", "label", "logo", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
-const WEB_SETTINGS = ["split-level"];
+const WEB_SETTINGS = ["short-title", "split-level"];
 
 function metadata(front: Record<string, any>) {
   for (const k of Object.keys(front).filter((k) => ![...PDF_SETTINGS, ...WEB_SETTINGS].includes(k)).sort())
