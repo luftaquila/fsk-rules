@@ -2,6 +2,8 @@
 title: Formula Student Korea 규정
 year: 2027
 subtitle: 한국자동차공학회
+label: 한국자동차공학회 규정
+logo: assets/logo/ksae.svg
 date: 시행 2026. 12. 17. 이사회
 lang: ko
 toc: true
@@ -4389,3 +4391,19 @@ TSAC는 핸드카트에 장착된 후 핸드카트를 정상적으로 사용할 
 | TSAL | Tractive System Active Light                   | 구동 시스템 활성 표시등         |
 | TSMP | Tractive System Measuring Point                | 구동 시스템 측정점              |
 | TSMS | Tractive System Master Switch                  | 구동 시스템 주 비상 정지 스위치 |
+
+# 부칙 {#part-supplementary-provisions}
+
+## 시행일 및 개정 이력 {#section-effective-date-and-revisions}
+
+본 규정은 제정일로부터 시행한다.
+
+본 규정의 제정 및 개정 이력은 다음과 같다.
+
+|                          |                                |                                |                          |
+| ------------------------ | ------------------------------ | ------------------------------ | ------------------------ |
+| 2011. &numsp;6. 16. 제정 | 2012. &numsp;3. &numsp;8. 개정 | 2013. &numsp;3. &numsp;8. 개정 | 2014. &numsp;3. 13. 개정 |
+| 2015. &numsp;3. 12. 개정 | 2016. &numsp;1. 14. 개정       | 2017. &numsp;1. 19. 개정       | 2017. 12. 21. 개정       |
+| 2019. &numsp;2. 21. 개정 | 2020. &numsp;1. 15. 개정       | 2020. 12. 17. 개정             | 2022. &numsp;2. 17. 개정 |
+| 2022. 10. 13. 개정       | 2023. 11. 16. 개정             | 2024. 11. 21. 개정             | 2025. 12. 18. 개정       |
+| 2026. 12. 17. 개정       |                                |                                |                          |
