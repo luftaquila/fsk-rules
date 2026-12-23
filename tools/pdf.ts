@@ -30,7 +30,7 @@ function run(command: string, args: string[], cwd: string) {
 }
 
 const FRONT = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
-const PDF_SETTINGS = ["title", "year", "subtitle", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
+const PDF_SETTINGS = ["title", "year", "subtitle", "label", "logo", "date", "date-format", "lang", "toc", "toc-depth", "toc-title"];
 const WEB_SETTINGS = ["split-level"];
 
 function metadata(front: Record<string, any>) {
@@ -85,6 +85,8 @@ run(pandoc, [join(ENGINE, "input.md"), "-f", "markdown-citations", "-t", "typst"
 // What typst reads, written together once pandoc succeeds, so typst watch never sees a mix.
 put(SOURCE, source);
 for (const path of imagePaths()) put(path, readFileSync(join(ROOT, path)));
+const logo = front && parse(front[1])?.logo;
+if (logo) put(logo, readFileSync(join(ROOT, logo)));
 for (const path of typstFiles) put(join(".engine", path), readFileSync(join(TYPST_DIR, path)));
 put(".engine/document-numbering.json", numbering);
 put(".engine/chips.json", chipStyles);

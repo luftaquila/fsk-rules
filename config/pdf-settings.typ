@@ -8,6 +8,12 @@ $endif$
 $if(subtitle)$
   subtitle: [$subtitle$],
 $endif$
+$if(label)$
+  label: [$label$],
+$endif$
+$if(logo)$
+  logo: "$logo$",
+$endif$
 $if(date)$
   date: [$date$],
 $endif$

@@ -48,6 +48,9 @@
 #let fsk-font = ("Pretendard",)
 #let fsk-head-font = ("Pretendard",)
 #let fsk-word-space = 120%
+#let fsk-ink = rgb("#1b2230")
+#let fsk-row-line = 0.35pt + rgb("#dfe4ea")
+#let fsk-column-line = 0.35pt + rgb("#e6eaef")
 #let fsk-tracking = 0em
 #let fsk-cap = 0.707         // Pretendard cap height / em
 #let fsk-head-cap = 0.707
@@ -76,6 +79,17 @@
   let n = cols.len()
   let fields = it.fields()
   let children = fields.remove("children")
+  // Without a header row: equal columns, the first row like the others.
+  if not children.any(c => c.func() == table.header) {
+    fields.insert("columns", (1fr,) * n)
+    fields.insert("align", left + horizon)
+    fields.insert("fill", none)
+    fields.insert("stroke", (x, y) => (top: fsk-row-line, bottom: fsk-row-line, left: if x > 0 { fsk-column-line }))
+    return {
+      show table.cell.where(y: 0): set text(weight: "regular", fill: fsk-ink)
+      table(..fields, ..children)
+    }
+  }
   let body = children.filter(c => c.func() not in (table.header, table.hline, table.vline, table.footer))
   let texts = range(n).map(x => body.enumerate().filter(((i, _)) => calc.rem(i, n) == x).map(((_, c)) => fsk-plain(c).trim()))
   // (A doubled dollar sign is a literal one in a Pandoc template partial.)
@@ -149,6 +163,8 @@
   title: none,
   year: none,
   subtitle: none,
+  label: none,
+  logo: none,
   date: none,
   lang: "ko",
   toc: false,
@@ -159,7 +175,7 @@
   let size = 9.5pt
   let pitch = size * 1.7
   let gap(k) = fsk-gap(size, pitch, k)
-  let ink = rgb("#1b2230")
+  let ink = fsk-ink
   let muted = rgb("#687184")
   let accent = rgb("#1d4e89")
   let soft = rgb("#eaf0f7")
@@ -267,8 +283,8 @@
   show table.hline: none
   set table(inset: (x: 0.75em, y: 0.8em), fill: (_, y) => if y == 0 { soft },
     stroke: (x, y) => (
-      top: if y == 1 { 0.6pt + accent.lighten(55%) } else if y > 1 { 0.35pt + rgb("#dfe4ea") },
-      left: if x > 0 { 0.35pt + rgb("#e6eaef") },
+      top: if y == 1 { 0.6pt + accent.lighten(55%) } else if y > 1 { fsk-row-line },
+      left: if x > 0 { fsk-column-line },
     ))
   show table: set text(size: size * 0.9, number-width: "tabular")
   show table: set par(justify: false, leading: fsk-leading(size * 0.9, size * 0.9 * 1.45))
@@ -298,8 +314,13 @@
   }
 
   if title != none {
-    page(header: none, footer: none, margin: (left: side, right: side, top: 30mm, bottom: 28.5mm), {
-      box(width: 24mm, height: 3pt, fill: accent)
+    page(header: none, footer: none, margin: (left: side, right: side, top: 30mm, bottom: if logo == none { 28.5mm } else { 21mm }), {
+      if label != none {
+        box(fill: accent, inset: (x: 5mm, y: 2.4mm),
+          head(size: size * 1.05, weight: "medium", fill: white, top-edge: "cap-height", bottom-edge: "baseline", label))
+      } else {
+        box(width: 24mm, height: 3pt, fill: accent)
+      }
       v(1fr)
       if year != none {
         head(size: size * 5.6, weight: "bold", fill: accent, year)
@@ -311,16 +332,21 @@
         show regex("[A-Za-z]+( [A-Za-z]+)*"): box
         fsk-balanced(head(size: size * 3.4, weight: "bold", fill: ink, title))
       })
-      if subtitle != none {
+      // The logo below stands for the subtitle.
+      if subtitle != none and logo == none {
         v(6mm)
         head(size: size * 1.5, weight: "medium", fill: muted, subtitle)
       }
       if date != none {
-        v(2mm)
-        head(size: size * 1.1, fill: muted, number-width: "proportional", spacing: 100%, date)
+        v(if logo == none { 2mm } else { 6mm })
+        head(size: size * if logo == none { 1.1 } else { 1.25 }, fill: muted, number-width: "proportional", spacing: 100%, date)
       }
-      v(32mm)
+      v(if logo == none { 32mm } else { 24mm })
       line(length: 100%, stroke: 0.6pt + hair)
+      if logo != none {
+        v(6mm)
+        align(right, image("/" + logo, height: 10mm, alt: fsk-plain(if subtitle != none { subtitle } else { title })))
+      }
     })
   }
   document-format.copy-title.update(_ => fsk-bookmark-title)

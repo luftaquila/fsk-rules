@@ -1,6 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
 import { parse } from "yaml";
@@ -55,6 +55,11 @@ const escape = (s: string) =>
     .replaceAll('"', "&quot;");
 // KaTeX sets equation Hangul in a serif at 1.21em; .hangul_fallback restores the text face.
 const siteCss = `.document-content{word-break:keep-all;overflow-wrap:break-word}.document-content .word{white-space:nowrap}.document-content li[data-marker]{position:relative;list-style:none}.document-content li[data-marker]::before{content:attr(data-marker);position:absolute;right:calc(100% + .5em);white-space:nowrap}.document-content .document-table{overflow:auto}.document-content .document-table table{width:100%;display:table}.document-content figure{margin:24px 0;text-align:center}.document-content figure img{max-width:100%;height:auto;margin:auto}.document-content figcaption{font-size:.9em;margin-top:8px}.document-content table caption{caption-side:bottom;font-size:.9em;margin-top:8px}.document-content .katex-display{overflow:auto}.document-content .katex .hangul_fallback{font-family:var(--vp-font-family-base);font-size:calc(1em / 1.21)}.VPLocalSearchBox .toggle-layout-button{display:none}`;
+// A table with an empty header row is a grid: as many columns as fit, without the empty cells.
+const emptyHead = ".document-content thead:not(:has(th:not(:empty)))";
+const gridCss = `.document-content table:has(thead):not(:has(th:not(:empty))){display:block}${emptyHead}{display:none}${emptyHead}+tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));padding:0 1px 1px 0;font-variant-numeric:tabular-nums}${emptyHead}+tbody tr{display:contents}${emptyHead}+tbody td{margin:0 -1px -1px 0;white-space:nowrap}${emptyHead}+tbody td:empty{display:none}`;
+// Inverted in the dark theme, keeping the hues, so dark lettering stays readable.
+const logoCss = `.document-content .document-logo{display:block;height:36px;width:auto;margin:64px 0 16px}.document-content p:has(~.document-logo){margin:20px 0 0;color:var(--vp-c-text-2)}.dark .document-logo{filter:invert(1) hue-rotate(180deg)}`;
 // Font Awesome draws file-pdf below its viewBox.
 const pdfIconCss = `.VPSocialLink svg{overflow:visible;transform:translateY(-.6px)}`;
 
@@ -146,8 +151,18 @@ const writePage = (path: string, title: string, value: string) =>
     path,
     `---\ntitle: ${JSON.stringify(title)}\n---\n\n<div v-pre class="document-content">\n\n${html(value, file.path)}\n\n</div>\n`,
   );
-// Under the title, as on the PDF cover.
-const byline = [front.subtitle, documentDate(front.date, front["date-format"])]
+// Under the title, as on the PDF cover: the date, then the logo in place of the subtitle.
+let logo = "";
+if (front.logo) {
+  const data = readFileSync(join(ROOT, front.logo));
+  const { width, height, format } = await sharp(data).metadata();
+  const url = single
+    ? `data:image/${format === "svg" ? "svg+xml" : format};base64,${data.toString("base64")}`
+    : `/logo${extname(front.logo)}`;
+  if (!single) put(join("public", url), data);
+  logo = `<img class="document-logo" src="${url}" alt="${escape(String(front.subtitle ?? title))}" width="${width}" height="${height}">`;
+}
+const byline = [logo ? "" : front.subtitle, documentDate(front.date, front["date-format"])]
   .filter((value) => value != null && value !== "")
   .map((value) => `<p>${escape(String(value))}</p>`)
   .join("");
@@ -156,6 +171,7 @@ writePage(
   title,
   `<h1 id="document-title">${escape(title)}</h1>` +
     byline +
+    logo +
     (doc.pages.length ? doc.introduction : doc.html),
 );
 for (const page of doc.pages)
@@ -255,6 +271,8 @@ put(
     .join("") +
     `:root{--vp-font-family-base:"Pretendard",ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}` +
     siteCss +
+    gridCss +
+    logoCss +
     pdfIconCss +
     chipFontCss(`./fonts/${medium}`, fontFormat(medium)) +
     chipThemeCss +

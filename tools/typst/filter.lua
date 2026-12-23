@@ -81,9 +81,23 @@ local words = {
   end,
 }
 
+-- Typst makes a list or a heading of a cell that starts with 2011., -, +, = or / and a space.
+-- Pandoc escapes these in paragraphs but not in cells.
+local cells = {
+  Plain = function(el)
+    local first, second = el.content[1], el.content[2]
+    if first and first.t == 'Str' and second and spaces[second.t]
+      and (first.text:match('^%d+%.$') or first.text:match('^[-+/]$') or first.text:match('^=+$')) then
+      el.content[1] = pandoc.RawInline('typst', '\\' .. first.text)
+      return el
+    end
+  end,
+}
+
 -- Runs after the LaTeX above, which a table's cells may hold.
 local tables = {
   Table = function(tbl)
+    tbl = tbl:walk(cells)
     if #tbl.caption.long == 0 then
       local written = pandoc.write(pandoc.Pandoc({ tbl }), 'typst', { wrap_text = 'wrap-none' })
       local plain = written:match('align%(center%)%[(#table%(.*%))%]')

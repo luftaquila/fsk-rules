@@ -119,6 +119,14 @@ headings:
       symbols: []
       reference: "{label}"
       referenceStyle: decimal
+    - match: 부칙
+      reset: parent
+      style: decimal
+      title: "{label}"
+      format: 부칙
+      symbols: []
+      reference: "{label}"
+      referenceStyle: decimal
   levels:
     - reset: parent
       style: decimal
