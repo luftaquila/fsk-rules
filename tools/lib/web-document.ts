@@ -16,6 +16,8 @@ import {
 export interface WebDocumentOptions {
   /** The URL of a linked file (an image, or a page of the site with its #anchor). */
   resource: (path: string, image: boolean, hash: string) => string;
+  /** The pixel size of an image by its URL, so its place is kept until it loads. */
+  imageSize?: (url: string) => { width: number; height: number } | undefined;
   path: string;
   numbering?: Numbering;
   /** Pandoc's `split-level`: headings at it become pages, higher ones group them. */
@@ -132,8 +134,9 @@ export function renderDocument(source: string, options: WebDocumentOptions) {
     const src = resolve(token.attrGet("src") || "", true);
     if (!src) return `<span>${escape(token.content)}</span>`;
     const width = token.attrGet("width"),
-      id = token.attrGet("id");
-    const img = `<img src="${escape(src)}" alt="${escape(token.content)}" loading="lazy"${width ? ` style="width:${escape(width)}"` : ""}>`;
+      id = token.attrGet("id"),
+      size = options.imageSize?.(src);
+    const img = `<img src="${escape(src)}" alt="${escape(token.content)}" loading="lazy"${size ? ` width="${size.width}" height="${size.height}"` : ""}${width ? ` style="width:${escape(width)}"` : ""}>`;
     return token.meta?.figure
       ? `<figure${id ? ` id="${escape(id)}"` : ""}>${img}<figcaption>${words(token.meta.caption)}</figcaption></figure>`
       : img;

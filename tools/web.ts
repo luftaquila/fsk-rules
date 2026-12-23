@@ -1,7 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import sharp from "sharp";
 import { parse } from "yaml";
 import { documentDate } from "./lib/document-date.ts";
 import { renderDocument } from "./lib/web-document.ts";
@@ -10,6 +11,7 @@ import { chipFontCss, chipThemeCss } from "./lib/document-chips.ts";
 import { popoverCss, popoverScript } from "./lib/popover.ts";
 import { wholeWebFonts, writeWebFonts } from "./lib/web-fonts.ts";
 import { buildTree } from "./lib/build-tree.ts";
+import { singleFileScript, writeSingleFile } from "./lib/single-file.ts";
 import { splitLevel, sidebarItems, type SidebarItem } from "./lib/sidebar.ts";
 import { imagePaths } from "./lib/images.ts";
 import { CONFIG, FONTS, ROOT, SOURCE } from "./lib/paths.ts";
@@ -19,13 +21,21 @@ const { values, positionals } = parseArgs({
     base: { type: "string", default: "/" },
     // For npm run serve: no fresh folder, whole fonts, and no VitePress build.
     dev: { type: "boolean", default: false },
+    // The site and the built PDF beside the output, in one HTML file.
+    single: { type: "boolean", default: false },
   },
   allowPositionals: true,
 });
-const base = values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
-const root = join(ROOT, values.dev ? ".build/dev/web" : ".build/web");
-// VitePress empties this folder, so the PDF is built into it afterwards.
-const dist = resolve(positionals[0] || join(ROOT, "output"));
+const { single } = values;
+const base = single ? "/" : values.base!.replace(/^\/?/, "/").replace(/\/?$/, "/");
+const root = join(ROOT, values.dev ? ".build/dev/web" : single ? ".build/single" : ".build/web");
+// VitePress empties this folder, so the PDF and the single HTML file are built into it afterwards.
+const dist = single
+  ? join(ROOT, ".build/single-site")
+  : resolve(positionals[0] || join(ROOT, "output"));
+const singleFile = resolve(positionals[0] || join(ROOT, "output/rules.html"));
+const pdf = join(dirname(singleFile), "rules.pdf");
+if (single && !existsSync(pdf)) throw new Error(`${pdf}이 없습니다: node tools/pdf.ts를 먼저 실행하세요`);
 
 const read = (name: string) =>
   existsSync(join(CONFIG, name)) ? readFileSync(join(CONFIG, name), "utf8") : undefined;
@@ -53,12 +63,21 @@ const { put, prune } = buildTree(root);
 put("public/fonts/Pretendard-LICENSE.txt", readFileSync(join(FONTS, "Pretendard-LICENSE.txt")));
 
 const media = new Map<string, string>();
+const sizes = new Map<string, { width: number; height: number }>();
 for (const path of imagePaths().sort()) {
-  const url = `/images/${basename(path)}`;
+  let data = readFileSync(join(ROOT, path));
+  let url = `/images/${basename(path)}`;
+  const { width, height } = await sharp(data).metadata();
+  // Lossless, for a smaller file.
+  if (single && /\.png$/i.test(path)) {
+    data = await sharp(data).webp({ lossless: true, effort: 6 }).toBuffer();
+    url = url.replace(/\.png$/i, ".webp");
+  }
   const same = [...media].find(([, u]) => u === url);
   if (same) throw new Error(`그림 이름이 겹칩니다: ${same[0]}, ${path}`);
   media.set(path, url);
-  put(join("public", url), readFileSync(join(ROOT, path)));
+  sizes.set(url, { width, height });
+  put(join("public", url), data);
 }
 
 const numberId = (number: string) => {
@@ -84,11 +103,12 @@ const doc = renderDocument(file.source, {
       : path === file.path
         ? anchor || base
         : "",
+  imageSize: (url) => sizes.get(url),
 });
 for (const w of doc.warnings) console.warn(`WARNING: ${w}`);
 const slugs = new Map<(typeof doc.pages)[number], string>();
 for (const page of doc.pages) {
-  if (["index", "404"].includes(page.id))
+  if (["index", "404", "rules"].includes(page.id))
     throw new Error(`페이지 주소로 쓸 수 없는 제목 id: ${page.id}`);
   slugs.set(page, page.id);
 }
@@ -132,21 +152,26 @@ const sidebar: SidebarItem[] = sidebarItems(
   (page) => `/${slugs.get(page)}`,
 );
 
+// The page of each anchor, for the single file, whose address has only the anchor.
+const owners = { "document-title": "index", ...Object.fromEntries(doc.pages.flatMap((page) =>
+  [...page.html.matchAll(/\bid="([^"]+)"/g)].map((m) => [m[1], slugs.get(page)]))) };
+
 put(
   ".vitepress/theme/index.js",
   `import DefaultTheme from 'vitepress/theme-without-fonts';
 import './style.css';
-${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${popoverScript}
-export default {extends:DefaultTheme,enhanceApp(){
+${doc.math ? "import 'katex/dist/katex.min.css';\n" : ""}${single ? singleFileScript(owners) : ""}${popoverScript}
+export default {extends:DefaultTheme,enhanceApp({router,siteData}){
   if(typeof window === 'undefined')return;
   // detailedView only sets the first default; a reader's earlier choice is stored, so restore it.
   try{localStorage.setItem('vitepress:local-search-detailed-list','true')}catch{}
-  referencePopovers(import.meta.env.BASE_URL);
-}};
+  referencePopovers(import.meta.env.BASE_URL${single ? ",singleFile(router,siteData)" : ""});
+}${single ? ",setup:openAddress" : ""}};
 `,
 );
 const configuration = {
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: { build: { assetsInlineLimit: 0, ...(single && { modulePreload: false }) } },
+  ...(single && { router: { prefetchLinks: false } }),
   title,
   description: "",
   base,
@@ -234,5 +259,8 @@ else {
     [join(ROOT, "node_modules/vitepress/bin/vitepress.js"), "build", root],
     { cwd: ROOT, stdio: ["ignore", "ignore", "inherit"] },
   );
-  console.log(`${dist} (base ${base})`);
+  if (single) {
+    await writeSingleFile(dist, pdf, singleFile);
+    console.log(singleFile);
+  } else console.log(`${dist} (base ${base})`);
 }

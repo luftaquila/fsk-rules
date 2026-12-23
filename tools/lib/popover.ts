@@ -11,7 +11,7 @@ export const popoverCss = (base: string) =>
   `.ref-pressing{-webkit-user-select:none;user-select:none}`;
 
 export const popoverScript = String.raw`
-function referencePopovers(base){
+function referencePopovers(base,load){
   const pages=new Map();
   const page=(path)=>path.endsWith('/')?path+'index.html':path;
   const level=(el)=>/^H[1-6]$/.test(el.tagName)?Number(el.tagName[1]):0;
@@ -24,8 +24,9 @@ function referencePopovers(base){
     try{url=new URL(link.href)}catch{return null}
     return url.origin===location.origin&&url.hash.length>1&&url.pathname.startsWith(base)?link:null;
   };
-  // The target's page: the open document, or the static page fetched once.
+  // The target's page: the open document, or the static page fetched once. The single file loads its own.
   const source=(url)=>{
+    if(load)return load(url);
     const path=page(url.pathname);
     if(path===page(location.pathname))return Promise.resolve(document);
     if(!pages.has(path))pages.set(path,fetch(path,{headers:{accept:'text/html'}}).then((r)=>{
