@@ -6,7 +6,7 @@
     "node": ">=26 <27"
   },
   "scripts": {
-    "build": "node tools/web.ts && node tools/pdf.ts",
+    "build": "node tools/web.ts && node tools/pdf.ts && node tools/web.ts --single",
     "serve": "node tools/serve.ts",
     "tools": "node tools/fetch.ts",
     "format": "prettier --write rules.md",
@@ -16,13 +16,14 @@
   "dependencies": {
     "katex": "0.18.10",
     "markdown-it": "14.3.3",
+    "sharp": "0.35.6",
     "subset-font": "2.10.0",
+    "vite": "5.4.21",
     "vitepress": "1.6.4",
     "yaml": "2.9.1",
     "zod": "4.3.6"
   },
   "allowScripts": {
-    "fsevents@2.3.2": true,
     "fsevents@2.3.3": true,
     "esbuild@0.21.5": true
   },

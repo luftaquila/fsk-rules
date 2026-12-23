@@ -22,7 +22,7 @@ npm ci
 ## Build
 
 ```sh
-npm run build   # web and PDF into output
+npm run build   # web, PDF and single HTML file into output
 npm run serve   # live preview at localhost:5173
 npm run format  # format rules.md with Prettier
 npm run clean   # remove .build and output
