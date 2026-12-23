@@ -290,6 +290,8 @@
   show table: set par(justify: false, leading: fsk-leading(size * 0.9, size * 0.9 * 1.45))
   show table.cell.where(y: 0): set text(font: fsk-head-font, weight: "bold", fill: accent)
   show table: fsk-table
+  // Every table here fits on a page: keep each whole, with the heading before it.
+  show table: it => block(breakable: false, it)
   // Quote panels: outset vertical padding keeps the first line on the clause number's.
   let panel(it, pad, above, below) = {
     let chip = fsk-quote-chip(it)
@@ -328,8 +330,9 @@
       }
       block({
         set par(justify: false, leading: 0.4em)
-        // A run of Latin words (Formula Student Korea) stays on one line.
-        show regex("[A-Za-z]+( [A-Za-z]+)*"): box
+        // A run of Latin words (Formula Student Korea) stays on one line. A lone word is left to the rule
+        // that keeps words with Hangul whole, so e-모빌리티 is not split after its e.
+        show regex("[A-Za-z]+( [A-Za-z]+)+"): box
         fsk-balanced(head(size: size * 3.4, weight: "bold", fill: ink, title))
       })
       // The logo below stands for the subtitle.

@@ -139,7 +139,9 @@
       cells.push([#parents.update(nums)#item.body#parents.update(outer)])
       n += 1
     }
-    grid(columns: (auto, 1fr), column-gutter: 0.6em, row-gutter: 0.4em, ..cells)
+    // The enum's own indent and spacing (set by the style), as Typst's list has them.
+    let gap = if it.spacing == auto { par.leading } else { it.spacing }
+    pad(left: it.indent, grid(columns: (auto, 1fr), column-gutter: it.body-indent, row-gutter: gap, ..cells))
   } }
   set list(marker: depth => bullet-label(depth + 1)) if enabled("bullets")
   show figure.caption: it => if caption-spec(it.kind).at("enabled", default: false) { figure-caption(it) } else { it }

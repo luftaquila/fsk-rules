@@ -10,27 +10,20 @@ lists:
       reference: "{label}"
       referenceStyle: decimal
     - reset: parent
-      style: decimal
+      style: korean
       title: "{label} {title}"
       format: "{n}."
       symbols: []
       reference: "{label}"
-      referenceStyle: decimal
+      referenceStyle: korean
     - reset: parent
       style: decimal
       title: "{label} {title}"
-      format: "{n}."
+      format: "{n})"
       symbols: []
       reference: "{label}"
       referenceStyle: decimal
-    - reset: parent
-      style: decimal
-      title: "{label} {title}"
-      format: "{n}."
-      symbols: []
-      reference: "{label}"
-      referenceStyle: decimal
-  enabled: false
+  enabled: true
 bullets:
   enabled: false
   symbols:
